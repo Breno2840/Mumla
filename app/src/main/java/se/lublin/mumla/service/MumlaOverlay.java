@@ -17,6 +17,7 @@
 
 package se.lublin.mumla.service;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.PixelFormat;
 import android.os.Build;
@@ -29,11 +30,14 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.WindowManager;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import se.lublin.humla.model.IChannel;
 import se.lublin.humla.model.IUser;
+import se.lublin.humla.model.TalkState;
 import se.lublin.humla.util.HumlaObserver;
 import se.lublin.mumla.R;
 import se.lublin.mumla.Settings;
@@ -44,7 +48,7 @@ public class MumlaOverlay {
     private static final String TAG = MumlaOverlay.class.getName();
     public static final int DEFAULT_WIDTH = 200;
     public static final int DEFAULT_HEIGHT = 240;
-    private static final int BUBBLE_SIZE_DP = 56;
+    private static final int BUBBLE_SIZE_DP = 64;
     private static final long HOLD_DELAY_MS = 350L;
 
     private final MumlaService mService;
@@ -53,6 +57,13 @@ public class MumlaOverlay {
     private final HumlaObserver mObserver = new HumlaObserver() {
         @Override public void onUserTalkStateUpdated(IUser user) {
             if (mChannelAdapter != null) mChannelAdapter.notifyDataSetChanged();
+            try {
+                if (user != null && user.getSession() == mService.getSessionId()) {
+                    setSelfTalking(user.getTalkState() == TalkState.TALKING);
+                }
+            } catch (IllegalStateException e) {
+                Log.d(TAG, "Unable to read local talk state", e);
+            }
         }
         @Override public void onUserStateUpdated(IUser user) {
             if (mChannelAdapter != null && user.getChannel() != null &&
@@ -74,6 +85,9 @@ public class MumlaOverlay {
 
     private View mOverlayView;
     private View mBubbleView;
+    private TextView mBubbleLetter;
+    private ValueAnimator mBubblePulseAnimator;
+    private boolean mSelfTalking;
     private ListView mOverlayList;
     private ChannelAdapter mChannelAdapter;
     private ImageView mTalkButton;
@@ -94,6 +108,7 @@ public class MumlaOverlay {
         mTouchSlop = ViewConfiguration.get(service).getScaledTouchSlop();
         mOverlayView = View.inflate(service, R.layout.overlay, null);
         mBubbleView = View.inflate(service, R.layout.overlay_bubble, null);
+        mBubbleLetter = (TextView) mBubbleView.findViewById(R.id.overlay_bubble_letter);
         mTalkButton = (ImageView) mOverlayView.findViewById(R.id.overlay_talk);
         mDragButton = (ImageView) mOverlayView.findViewById(R.id.overlay_drag);
         mCloseButton = (ImageView) mOverlayView.findViewById(R.id.overlay_close);
@@ -256,6 +271,7 @@ public class MumlaOverlay {
         try {
             wm.removeView(mOverlayView);
             mMinimized = true;
+            updateBubblePulse();
             mOverlayParams.width = dp(BUBBLE_SIZE_DP);
             mOverlayParams.height = dp(BUBBLE_SIZE_DP);
             wm.addView(mBubbleView, mOverlayParams);
@@ -291,6 +307,45 @@ public class MumlaOverlay {
             Log.w(TAG, "Overlay already removed", e);
         }
         mMinimized = false;
+    }
+
+    private void setSelfTalking(boolean talking) {
+        mSelfTalking = talking;
+        updateBubblePulse();
+    }
+
+    private void updateBubblePulse() {
+        if (mMinimized && mShown && mSelfTalking) {
+            if (mBubblePulseAnimator == null || !mBubblePulseAnimator.isStarted()) {
+                mBubblePulseAnimator = ValueAnimator.ofFloat(0f, 1f);
+                mBubblePulseAnimator.setDuration(620L);
+                mBubblePulseAnimator.setRepeatCount(ValueAnimator.INFINITE);
+                mBubblePulseAnimator.setRepeatMode(ValueAnimator.REVERSE);
+                mBubblePulseAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+                mBubblePulseAnimator.addUpdateListener(animation -> {
+                    float pulse = (Float) animation.getAnimatedValue();
+                    float scale = 1f + (0.10f * pulse);
+                    mBubbleView.setScaleX(scale);
+                    mBubbleView.setScaleY(scale);
+                    mBubbleView.setAlpha(0.88f + (0.12f * pulse));
+                });
+                mBubblePulseAnimator.start();
+            }
+        } else {
+            stopBubblePulse();
+        }
+    }
+
+    private void stopBubblePulse() {
+        if (mBubblePulseAnimator != null) {
+            mBubblePulseAnimator.cancel();
+            mBubblePulseAnimator = null;
+        }
+        if (mBubbleView != null) {
+            mBubbleView.setScaleX(1f);
+            mBubbleView.setScaleY(1f);
+            mBubbleView.setAlpha(1f);
+        }
     }
 
     public void setPushToTalkShown(boolean showPtt) {
