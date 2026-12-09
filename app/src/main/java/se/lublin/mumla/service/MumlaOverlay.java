@@ -78,7 +78,7 @@ public class MumlaOverlay {
     private ChannelAdapter mChannelAdapter;
     private ImageView mTalkButton;
     private ImageView mCloseButton;
-    private ImageView mMinimizeButton;
+    private View mMinimizeButton;
     private ImageView mDragButton;
     private View mTitleView;
     private WindowManager.LayoutParams mOverlayParams;
@@ -97,7 +97,7 @@ public class MumlaOverlay {
         mTalkButton = (ImageView) mOverlayView.findViewById(R.id.overlay_talk);
         mDragButton = (ImageView) mOverlayView.findViewById(R.id.overlay_drag);
         mCloseButton = (ImageView) mOverlayView.findViewById(R.id.overlay_close);
-        mMinimizeButton = (ImageView) mOverlayView.findViewById(R.id.overlay_minimize);
+        mMinimizeButton = mOverlayView.findViewById(R.id.overlay_minimize);
         mTitleView = mOverlayView.findViewById(R.id.overlay_title);
         mOverlayList = (ListView) mOverlayView.findViewById(R.id.overlay_list);
 
