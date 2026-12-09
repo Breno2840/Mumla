@@ -54,7 +54,7 @@
                 android:layout_width="42dp"
                 android:layout_height="42dp"
                 android:background="@drawable/overlay_action_ripple"
-                android:contentDescription="@string/talk"
+                android:contentDescription="Push to talk"
                 android:padding="12dp"
                 android:scaleType="fitCenter"
                 android:tint="#C5DCCB"
@@ -100,7 +100,7 @@
         android:layout_height="24dp"
         android:layout_gravity="bottom|end"
         android:background="@drawable/overlay_action_ripple"
-        android:contentDescription="@string/resize"
+        android:contentDescription="Resize overlay"
         android:padding="6dp"
         android:tint="#AEB9B1"
         app:srcCompat="@drawable/ic_action_drag_handle" />
