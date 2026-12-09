@@ -60,6 +60,17 @@
                 android:tint="#C5DCCB"
                 app:srcCompat="@drawable/ic_action_microphone_dark" />
 
+            <TextView
+                android:id="@+id/overlay_minimize"
+                android:layout_width="38dp"
+                android:layout_height="42dp"
+                android:background="@drawable/overlay_action_ripple"
+                android:contentDescription="@string/overlay_minimize"
+                android:gravity="center"
+                android:text="−"
+                android:textColor="#C5CBC6"
+                android:textSize="24sp" />
+
             <ImageView
                 android:id="@+id/overlay_close"
                 android:layout_width="42dp"
