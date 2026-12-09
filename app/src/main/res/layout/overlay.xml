@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ Copyright (C) 2014 Andrew Comminos
   ~
@@ -7,16 +6,7 @@
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
-
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -27,84 +17,91 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/overlay_background"
-        android:orientation="vertical">
+        android:clipToOutline="true"
+        android:orientation="vertical"
+        android:paddingBottom="6dp">
 
         <LinearLayout
             android:id="@+id/overlay_titlebar"
-            android:layout_width="fill_parent"
-            android:layout_height="40dp"
-            android:textSize="12sp"
-            android:orientation="horizontal">
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="6dp">
+
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:layout_marginEnd="9dp"
+                android:background="@drawable/overlay_status_dot" />
 
             <TextView
                 android:id="@+id/overlay_title"
                 android:layout_width="0dp"
-                android:layout_height="fill_parent"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="1"
                 android:text="@string/app_name"
-                android:textColor="#777"
-                android:textAllCaps="true"
-                android:gravity="left|center_vertical"
-                android:layout_marginLeft="16dp"/>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="fill_parent"
-                android:background="#DDD"/>
+                android:textColor="#F0F3EF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/overlay_talk"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:padding="11dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/overlay_action_ripple"
+                android:contentDescription="@string/talk"
+                android:padding="12dp"
                 android:scaleType="fitCenter"
-                app:srcCompat="@drawable/ic_action_microphone_dark"
-                android:background="?attr/selectableItemBackground"/>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="fill_parent"
-                android:background="#DDD"/>
+                android:tint="#C5DCCB"
+                app:srcCompat="@drawable/ic_action_microphone_dark" />
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:padding="11dp"
                 android:id="@+id/overlay_close"
-                app:srcCompat="@drawable/ic_action_delete_light"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/overlay_action_ripple"
+                android:contentDescription="@string/close"
+                android:padding="13dp"
                 android:scaleType="fitCenter"
-                android:background="?attr/selectableItemBackground"/>
-
+                android:tint="#C5CBC6"
+                app:srcCompat="@drawable/ic_action_delete_light" />
         </LinearLayout>
 
         <View
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#DDD"/>
+            android:background="#20FFFFFF" />
 
         <ListView
-            android:layout_width="fill_parent"
+            android:id="@+id/overlay_list"
+            android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:id="@+id/overlay_list"
-            android:dividerHeight="0dp"
+            android:clipToPadding="false"
             android:divider="@null"
-            android:padding="4dp"
+            android:dividerHeight="0dp"
+            android:paddingStart="9dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="7dp"
+            android:scrollbars="none"
             tools:listitem="@layout/overlay_user_row" />
-
-        <View
-            android:layout_width="fill_parent"
-            android:layout_height="1dp"
-            android:background="#DDD"/>
 
     </LinearLayout>
 
     <ImageView
         android:id="@+id/overlay_drag"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:padding="8dp"
-        android:layout_gravity="right|bottom"
-        app:srcCompat="@drawable/ic_action_drag_handle"
-        android:background="?attr/selectableItemBackground"/>
+        android:layout_width="30dp"
+        android:layout_height="24dp"
+        android:layout_gravity="bottom|end"
+        android:background="@drawable/overlay_action_ripple"
+        android:contentDescription="@string/resize"
+        android:padding="6dp"
+        android:tint="#AEB9B1"
+        app:srcCompat="@drawable/ic_action_drag_handle" />
 </FrameLayout>
