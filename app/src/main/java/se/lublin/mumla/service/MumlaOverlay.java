@@ -20,11 +20,14 @@ package se.lublin.mumla.service;
 import android.content.Context;
 import android.graphics.PixelFormat;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -36,41 +39,31 @@ import se.lublin.mumla.R;
 import se.lublin.mumla.Settings;
 import se.lublin.mumla.channel.ChannelAdapter;
 
-/**
- * An onscreen interactive overlay displaying the users in the current channel.
- * Created by andrew on 26/09/13.
- */
+/** Floating channel overlay with expanded and compact modes. */
 public class MumlaOverlay {
     private static final String TAG = MumlaOverlay.class.getName();
-
     public static final int DEFAULT_WIDTH = 200;
     public static final int DEFAULT_HEIGHT = 240;
+    private static final int BUBBLE_SIZE_DP = 56;
+    private static final long HOLD_DELAY_MS = 350L;
 
-    private HumlaObserver mObserver = new HumlaObserver() {
-        @Override
-        public void onUserTalkStateUpdated(IUser user) {
-            mChannelAdapter.notifyDataSetChanged();
+    private final MumlaService mService;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final int mTouchSlop;
+    private final HumlaObserver mObserver = new HumlaObserver() {
+        @Override public void onUserTalkStateUpdated(IUser user) {
+            if (mChannelAdapter != null) mChannelAdapter.notifyDataSetChanged();
         }
-
-        @Override
-        public void onUserStateUpdated(IUser user) {
-            if(user.getChannel() != null &&
+        @Override public void onUserStateUpdated(IUser user) {
+            if (mChannelAdapter != null && user.getChannel() != null &&
                     user.getChannel().equals(mService.getSessionChannel()))
                 mChannelAdapter.notifyDataSetChanged();
         }
-
-        @Override
-        public void onUserJoinedChannel(IUser user, IChannel newChannel, IChannel oldChannel) {
+        @Override public void onUserJoinedChannel(IUser user, IChannel newChannel, IChannel oldChannel) {
             int selfSession;
-            try {
-                selfSession = mService.getSessionId();
-            } catch (IllegalStateException e) {
-                Log.d(TAG, "exception in onUserJoinedChannel: " + e);
-                return;
-            }
-
+            try { selfSession = mService.getSessionId(); }
+            catch (IllegalStateException e) { Log.d(TAG, "onUserJoinedChannel", e); return; }
             if (user.getSession() == selfSession) {
-                // Session user has changed channels
                 mChannelAdapter.setChannel(mService.getSessionChannel());
             } else if (newChannel.getId() == mService.getSessionChannel().getId() ||
                     oldChannel.getId() == mService.getSessionChannel().getId()) {
@@ -80,121 +73,101 @@ public class MumlaOverlay {
     };
 
     private View mOverlayView;
+    private View mBubbleView;
     private ListView mOverlayList;
     private ChannelAdapter mChannelAdapter;
     private ImageView mTalkButton;
-//    private ImageView mToggleButton;
     private ImageView mCloseButton;
+    private ImageView mMinimizeButton;
     private ImageView mDragButton;
     private View mTitleView;
     private WindowManager.LayoutParams mOverlayParams;
-    private boolean mShown = false;
-//    private boolean mShowChat = false;
-
-    private MumlaService mService;
+    private boolean mShown;
+    private boolean mMinimized;
+    private boolean mBubbleLongPress;
+    private boolean mBubblePttStarted;
+    private float mBubbleDownX, mBubbleDownY;
+    private int mExpandedWidth, mExpandedHeight;
 
     public MumlaOverlay(MumlaService service) {
         mService = service;
+        mTouchSlop = ViewConfiguration.get(service).getScaledTouchSlop();
         mOverlayView = View.inflate(service, R.layout.overlay, null);
+        mBubbleView = View.inflate(service, R.layout.overlay_bubble, null);
         mTalkButton = (ImageView) mOverlayView.findViewById(R.id.overlay_talk);
         mDragButton = (ImageView) mOverlayView.findViewById(R.id.overlay_drag);
         mCloseButton = (ImageView) mOverlayView.findViewById(R.id.overlay_close);
-//        mToggleButton = (ImageView) mOverlayView.findViewById(R.id.overlay_mode_toggle);
+        mMinimizeButton = (ImageView) mOverlayView.findViewById(R.id.overlay_minimize);
         mTitleView = mOverlayView.findViewById(R.id.overlay_title);
         mOverlayList = (ListView) mOverlayView.findViewById(R.id.overlay_list);
 
+        final WindowManager wm = (WindowManager) service.getSystemService(Context.WINDOW_SERVICE);
         mTitleView.setOnTouchListener(new View.OnTouchListener() {
-            private final WindowManager mWindowManager = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
-            private float mInitialX;
-            private float mInitialY;
-
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if(MotionEvent.ACTION_DOWN == event.getAction()) {
-                    mInitialX = event.getRawX() - mOverlayParams.x;
-                    mInitialY = event.getRawY() - mOverlayParams.y;
-                    return true;
-                } else if(MotionEvent.ACTION_MOVE == event.getAction()) {
-                    mOverlayParams.x = (int) (event.getRawX() - mInitialX);
-                    mOverlayParams.y = (int) (event.getRawY() - mInitialY);
-                    mWindowManager.updateViewLayout(mOverlayView, mOverlayParams);
+            private float startX, startY;
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                    startX = e.getRawX() - mOverlayParams.x;
+                    startY = e.getRawY() - mOverlayParams.y;
                     return true;
                 }
-                return false;
+                if (e.getAction() == MotionEvent.ACTION_MOVE) {
+                    mOverlayParams.x = (int) (e.getRawX() - startX);
+                    mOverlayParams.y = (int) (e.getRawY() - startY);
+                    wm.updateViewLayout(mOverlayView, mOverlayParams);
+                    return true;
+                }
+                return e.getAction() == MotionEvent.ACTION_UP;
             }
         });
 
         mDragButton.setOnTouchListener(new View.OnTouchListener() {
-
-            private final WindowManager mWindowManager = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
-            private float mInitialX;
-            private float mInitialY;
-            private float mInitialWidth;
-            private float mInitialHeight;
-
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                switch (event.getAction()) {
-                    case MotionEvent.ACTION_DOWN:
-                        mInitialX = event.getRawX();
-                        mInitialY = event.getRawY();
-                        mInitialWidth = mOverlayView.getWidth();
-                        mInitialHeight = mOverlayView.getHeight();
-                        return true;
-                    case MotionEvent.ACTION_MOVE:
-                        mOverlayParams.width = (int) (mInitialWidth + (event.getRawX() - mInitialX));
-                        mOverlayParams.height = (int) (mInitialHeight + (event.getRawY() - mInitialY));
-                        mWindowManager.updateViewLayout(mOverlayView, mOverlayParams);
-                        return true;
+            private float x, y, width, height;
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                    x = e.getRawX(); y = e.getRawY();
+                    width = mOverlayView.getWidth(); height = mOverlayView.getHeight();
+                    return true;
                 }
-                return false;
+                if (e.getAction() == MotionEvent.ACTION_MOVE) {
+                    mOverlayParams.width = Math.max(dp(160), (int) (width + e.getRawX() - x));
+                    mOverlayParams.height = Math.max(dp(120), (int) (height + e.getRawY() - y));
+                    mExpandedWidth = mOverlayParams.width;
+                    mExpandedHeight = mOverlayParams.height;
+                    wm.updateViewLayout(mOverlayView, mOverlayParams);
+                    return true;
+                }
+                return e.getAction() == MotionEvent.ACTION_UP ||
+                        e.getAction() == MotionEvent.ACTION_CANCEL;
             }
         });
-
-        /*
-        mToggleButton.setOnClickListener(new View.OnClickListener() {
-
-            @Override
-            public void onClick(View v) {
-                mShowChat = !mShowChat;
-                // TODO implement chat
-                if(mShowChat) {
-
-                } else {
-
-                }
-            }
-        });
-        */
 
         mTalkButton.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if(MotionEvent.ACTION_DOWN == event.getAction()) {
-                    mService.setTalkingState(true);
-                    return true;
-                } else if(MotionEvent.ACTION_UP == event.getAction()) {
-                    mService.setTalkingState(false);
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                    mService.onTalkKeyDown();
                     return true;
                 }
-                return false;
+                if (e.getAction() == MotionEvent.ACTION_UP ||
+                        e.getAction() == MotionEvent.ACTION_CANCEL) {
+                    mService.onTalkKeyUp();
+                    return true;
+                }
+                return true;
             }
         });
 
-        Settings settings = Settings.getInstance(service);
-        boolean usingPtt = Settings.ARRAY_INPUT_METHOD_PTT.equals(settings.getInputMethod());
-        setPushToTalkShown(usingPtt);
-
+        mMinimizeButton.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { minimize(); }
+        });
         mCloseButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                hide();
-            }
+            @Override public void onClick(View v) { hide(); }
         });
+        configureBubbleTouch(wm);
 
-        DisplayMetrics metrics = mService.getResources().getDisplayMetrics();
-        mOverlayParams = new WindowManager.LayoutParams((int)(DEFAULT_WIDTH*metrics.density),
-                (int)(DEFAULT_HEIGHT*metrics.density),
+        DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+        mExpandedWidth = (int) (DEFAULT_WIDTH * metrics.density);
+        mExpandedHeight = (int) (DEFAULT_HEIGHT * metrics.density);
+        mOverlayParams = new WindowManager.LayoutParams(mExpandedWidth, mExpandedHeight,
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                         ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
                         : WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
@@ -204,35 +177,120 @@ public class MumlaOverlay {
                 PixelFormat.TRANSLUCENT);
         mOverlayParams.gravity = Gravity.TOP | Gravity.LEFT;
         mOverlayParams.windowAnimations = android.R.style.Animation_Dialog;
+        setPushToTalkShown(isPttEnabled());
     }
 
-    public boolean isShown() {
-        return mShown;
+    private void configureBubbleTouch(final WindowManager wm) {
+        final Runnable hold = new Runnable() {
+            @Override public void run() {
+                if (!mShown || !mMinimized || !isPttEnabled()) return;
+                mBubbleLongPress = true;
+                mService.onTalkKeyDown();
+                mBubblePttStarted = true;
+            }
+        };
+        mBubbleView.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        mBubbleDownX = e.getRawX();
+                        mBubbleDownY = e.getRawY();
+                        mBubbleLongPress = false;
+                        mBubblePttStarted = false;
+                        if (isPttEnabled()) mHandler.postDelayed(hold, HOLD_DELAY_MS);
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - mBubbleDownX;
+                        float dy = e.getRawY() - mBubbleDownY;
+                        if (Math.abs(dx) > mTouchSlop || Math.abs(dy) > mTouchSlop) {
+                            mHandler.removeCallbacks(hold);
+                            if (!mBubbleLongPress) {
+                                mOverlayParams.x += (int) dx;
+                                mOverlayParams.y += (int) dy;
+                                mBubbleDownX = e.getRawX();
+                                mBubbleDownY = e.getRawY();
+                                wm.updateViewLayout(mBubbleView, mOverlayParams);
+                            }
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        mHandler.removeCallbacks(hold);
+                        if (mBubblePttStarted) {
+                            mService.onTalkKeyUp();
+                        } else if (!mBubbleLongPress && e.getAction() == MotionEvent.ACTION_UP) {
+                            expand();
+                        }
+                        mBubblePttStarted = false;
+                        return true;
+                }
+                return true;
+            }
+        });
     }
+
+    private boolean isPttEnabled() {
+        return Settings.ARRAY_INPUT_METHOD_PTT.equals(Settings.getInstance(mService).getInputMethod());
+    }
+
+    private int dp(int value) {
+        return (int) (value * mService.getResources().getDisplayMetrics().density);
+    }
+
+    public boolean isShown() { return mShown; }
 
     public void show() {
-        if(mShown)
-            return;
+        if (mShown) return;
         mShown = true;
+        mMinimized = false;
         mChannelAdapter = new ChannelAdapter(mService, mService.getSessionChannel());
         mOverlayList.setAdapter(mChannelAdapter);
         mService.registerObserver(mObserver);
-        WindowManager windowManager = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
-        windowManager.addView(mOverlayView, mOverlayParams);
+        WindowManager wm = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
+        wm.addView(mOverlayView, mOverlayParams);
+    }
+
+    public void minimize() {
+        if (!mShown || mMinimized) return;
+        WindowManager wm = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
+        try {
+            wm.removeView(mOverlayView);
+            mMinimized = true;
+            mOverlayParams.width = dp(BUBBLE_SIZE_DP);
+            mOverlayParams.height = dp(BUBBLE_SIZE_DP);
+            wm.addView(mBubbleView, mOverlayParams);
+        } catch (IllegalArgumentException e) {
+            Log.w(TAG, "Unable to minimize overlay", e);
+        }
+    }
+
+    public void expand() {
+        if (!mShown || !mMinimized) return;
+        WindowManager wm = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
+        try {
+            wm.removeView(mBubbleView);
+            mMinimized = false;
+            mOverlayParams.width = mExpandedWidth;
+            mOverlayParams.height = mExpandedHeight;
+            wm.addView(mOverlayView, mOverlayParams);
+        } catch (IllegalArgumentException e) {
+            Log.w(TAG, "Unable to expand overlay", e);
+        }
     }
 
     public void hide() {
-        if(!mShown)
-            return;
+        if (!mShown) return;
         mShown = false;
+        mHandler.removeCallbacksAndMessages(null);
         mService.unregisterObserver(mObserver);
         mOverlayList.setAdapter(null);
         try {
-            WindowManager windowManager = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
-            windowManager.removeView(mOverlayView);
+            WindowManager wm = (WindowManager) mService.getSystemService(Context.WINDOW_SERVICE);
+            wm.removeView(mMinimized ? mBubbleView : mOverlayView);
         } catch (IllegalArgumentException e) {
-            e.printStackTrace();
+            Log.w(TAG, "Overlay already removed", e);
         }
+        mMinimized = false;
     }
 
     public void setPushToTalkShown(boolean showPtt) {
