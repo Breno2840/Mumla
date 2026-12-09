@@ -7,18 +7,17 @@
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="56dp"
-    android:layout_height="56dp"
-    android:background="@drawable/overlay_bubble_background">
-
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/overlay_action_ripple"
-        android:contentDescription="@string/ptt"
-        android:padding="16dp"
-        android:scaleType="fitCenter"
-        android:tint="#D7E8DA"
-        android:src="@drawable/ic_action_microphone_dark" />
-</FrameLayout>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlay_bubble_letter"
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:background="@drawable/overlay_bubble_background"
+    android:clickable="true"
+    android:contentDescription="@string/overlay_expand"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="center"
+    android:includeFontPadding="false"
+    android:text="M"
+    android:textColor="#F1F7F1"
+    android:textSize="25sp"
+    android:textStyle="bold" />
