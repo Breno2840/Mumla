@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Build debug APK
+    name: Build Android APKs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository and submodules
@@ -45,15 +45,46 @@ jobs:
           chmod +x ../../gradlew
           ../../gradlew jar
 
-      - name: Build Mumla debug APK
+      - name: Build debug APK and signed release APK
+        env:
+          MUMLA_KEYSTORE_BASE64: ${{ secrets.MUMLA_KEYSTORE_BASE64 }}
+          MUMLA_KEYSTORE_PASSWORD: ${{ secrets.MUMLA_KEYSTORE_PASSWORD }}
+          MUMLA_KEY_ALIAS: ${{ secrets.MUMLA_KEY_ALIAS }}
+          MUMLA_KEY_PASSWORD: ${{ secrets.MUMLA_KEY_PASSWORD }}
+          MUMLA_KEYSTORE_PATH: ${{ runner.temp }}/mumla-release-keystore.jks
         run: |
+          set -euo pipefail
           chmod +x ./gradlew
+
           ./gradlew --no-daemon --stacktrace assembleDebug
+
+          if [ -n "$MUMLA_KEYSTORE_BASE64" ] && [ -n "$MUMLA_KEYSTORE_PASSWORD" ] && [ -n "$MUMLA_KEY_ALIAS" ] && [ -n "$MUMLA_KEY_PASSWORD" ]; then
+            echo "$MUMLA_KEYSTORE_BASE64" | base64 --decode > "$MUMLA_KEYSTORE_PATH"
+            chmod 600 "$MUMLA_KEYSTORE_PATH"
+
+            cat > app/signing.gradle <<'GRADLE'
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("MUMLA_KEYSTORE_PATH"))
+                      storePassword System.getenv("MUMLA_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("MUMLA_KEY_ALIAS")
+                      keyPassword System.getenv("MUMLA_KEY_PASSWORD")
+                  }
+              }
+          }
+          GRADLE
+
+            ./gradlew --no-daemon --stacktrace assembleFossRelease
+            rm -f app/signing.gradle "$MUMLA_KEYSTORE_PATH"
+          else
+            echo "Release signing skipped: configure all four MUMLA_* repository secrets to enable it."
+          fi
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: mumla-debug-apks
+          name: mumla-apks
           path: app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 14
