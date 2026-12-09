@@ -238,4 +238,6 @@
 
     <!-- Used only by flavor "foss" -->
     <string name="donate_foss">Donate</string>
+    <string name="overlay_minimize">Minimize overlay</string>
+    <string name="overlay_expand">Expand overlay</string>
 </resources>
