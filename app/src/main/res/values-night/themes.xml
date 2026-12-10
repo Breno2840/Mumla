@@ -1,10 +1,12 @@
 <resources>
     <style name="Theme.Mumla.Ocean" parent="Base.Theme.Mumla">
         <item name="colorPrimary">@color/ocean_dark_primary</item>
+        <item name="colorPrimaryDark">@color/ocean_dark_surface</item>
         <item name="colorOnPrimary">@color/ocean_dark_on_primary</item>
         <item name="colorSecondary">@color/ocean_dark_secondary</item>
         <item name="colorSurface">@color/ocean_dark_surface</item>
         <item name="colorOnSurface">@color/ocean_dark_on_surface</item>
+        <item name="colorPrimaryContainer">@color/ocean_dark_surface_variant</item>
         <item name="colorSurfaceVariant">@color/mumla_dark_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_dark_outline</item>
@@ -17,6 +19,8 @@
         <item name="android:textColorPrimary">@color/mumla_dark_text_primary</item>
         <item name="android:textColorSecondary">@color/mumla_dark_text_secondary</item>
         <item name="android:textColorHint">@color/mumla_dark_text_secondary</item>
+        <item name="android:textColorPrimaryInverse">#F1F4F6</item>
+        <item name="android:textColorSecondaryInverse">#C2CBD2</item>
         <item name="android:statusBarColor">@color/mumla_dark_background</item>
         <item name="android:navigationBarColor">@color/mumla_dark_navigation</item>
         <item name="android:windowLightStatusBar">false</item>
@@ -34,18 +38,23 @@
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Dark</item>
     </style>
 
+    <style name="TweakedAppBarLayout" parent="">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:theme">@style/ThemeOverlay.Material3.Light.ActionBar</item>
+    </style>
+
     <style name="Theme.Mumla" parent="Theme.Mumla.Ocean" />
     <style name="Theme.Mumla.Aqua" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimary">@color/aqua_dark_primary</item><item name="colorOnPrimary">@color/aqua_dark_on_primary</item><item name="colorSecondary">@color/aqua_dark_secondary</item><item name="colorSurface">@color/aqua_dark_surface</item><item name="colorOnSurface">@color/aqua_dark_on_surface</item><item name="pttPressed">@color/aqua_dark_ptt_pressed</item>
+        <item name="colorPrimary">@color/aqua_dark_primary</item><item name="colorPrimaryDark">@color/aqua_dark_surface</item><item name="colorOnPrimary">@color/aqua_dark_on_primary</item><item name="colorSecondary">@color/aqua_dark_secondary</item><item name="colorSurface">@color/aqua_dark_surface</item><item name="colorOnSurface">@color/aqua_dark_on_surface</item><item name="pttPressed">@color/aqua_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Sage" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimary">@color/sage_dark_primary</item><item name="colorOnPrimary">@color/sage_dark_on_primary</item><item name="colorSecondary">@color/sage_dark_secondary</item><item name="colorSurface">@color/sage_dark_surface</item><item name="colorOnSurface">@color/sage_dark_on_surface</item><item name="pttPressed">@color/sage_dark_ptt_pressed</item>
+        <item name="colorPrimary">@color/sage_dark_primary</item><item name="colorPrimaryDark">@color/sage_dark_surface</item><item name="colorOnPrimary">@color/sage_dark_on_primary</item><item name="colorSecondary">@color/sage_dark_secondary</item><item name="colorSurface">@color/sage_dark_surface</item><item name="colorOnSurface">@color/sage_dark_on_surface</item><item name="pttPressed">@color/sage_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Lavender" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimary">@color/lavender_dark_primary</item><item name="colorOnPrimary">@color/lavender_dark_on_primary</item><item name="colorSecondary">@color/lavender_dark_secondary</item><item name="colorSurface">@color/lavender_dark_surface</item><item name="colorOnSurface">@color/lavender_dark_on_surface</item><item name="pttPressed">@color/lavender_dark_ptt_pressed</item>
+        <item name="colorPrimary">@color/lavender_dark_primary</item><item name="colorPrimaryDark">@color/lavender_dark_surface</item><item name="colorOnPrimary">@color/lavender_dark_on_primary</item><item name="colorSecondary">@color/lavender_dark_secondary</item><item name="colorSurface">@color/lavender_dark_surface</item><item name="colorOnSurface">@color/lavender_dark_on_surface</item><item name="pttPressed">@color/lavender_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Graphite" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimary">@color/graphite_dark_primary</item><item name="colorOnPrimary">@color/graphite_dark_on_primary</item><item name="colorSecondary">@color/graphite_dark_secondary</item><item name="colorSurface">@color/graphite_dark_surface</item><item name="colorOnSurface">@color/graphite_dark_on_surface</item><item name="pttPressed">@color/graphite_dark_ptt_pressed</item>
+        <item name="colorPrimary">@color/graphite_dark_primary</item><item name="colorPrimaryDark">@color/graphite_dark_surface</item><item name="colorOnPrimary">@color/graphite_dark_on_primary</item><item name="colorSecondary">@color/graphite_dark_secondary</item><item name="colorSurface">@color/graphite_dark_surface</item><item name="colorOnSurface">@color/graphite_dark_on_surface</item><item name="pttPressed">@color/graphite_dark_ptt_pressed</item>
     </style>
 
     <style name="TweakedAlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
