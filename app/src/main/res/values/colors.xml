@@ -65,6 +65,25 @@
     <color name="mumla_dark_text_secondary">#C5CDD4</color>
     <color name="mumla_dark_navigation">#181B1E</color>
 
+
+    <!-- Material 3 containers and supporting surface roles -->
+    <color name="ocean_primary_container">#D7E5F0</color>
+    <color name="ocean_on_primary_container">#102D42</color>
+    <color name="aqua_primary_container">#CBEAE7</color>
+    <color name="aqua_on_primary_container">#123B3A</color>
+    <color name="sage_primary_container">#D7E7D7</color>
+    <color name="sage_on_primary_container">#233B28</color>
+    <color name="lavender_primary_container">#E8DDF3</color>
+    <color name="lavender_on_primary_container">#382C49</color>
+    <color name="graphite_primary_container">#DDE2E7</color>
+    <color name="graphite_on_primary_container">#303941</color>
+    <color name="mumla_surface_variant">#E1E8ED</color>
+    <color name="mumla_on_surface_variant">#424C54</color>
+    <color name="mumla_outline">#707B84</color>
+    <color name="mumla_outline_variant">#C1CBD2</color>
+    <color name="mumla_inverse_surface">#29343C</color>
+    <color name="mumla_inverse_on_surface">#EFF3F6</color>
+
     <color name="hot_corner_highlight">#ff2079ab</color>
     <color name="ripple_talk_state_on">#ffcc0000</color>
     <color name="ripple_talk_state_off">#ffffffff</color>
