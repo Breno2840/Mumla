@@ -7,7 +7,6 @@
         <item name="colorSurface">@color/ocean_dark_surface</item>
         <item name="colorOnSurface">@color/ocean_dark_on_surface</item>
         <item name="colorSurfaceVariant">@color/mumla_dark_surface_variant</item>
-        <item name="colorBackground">@color/mumla_dark_background</item>
         <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_dark_outline</item>
         <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
