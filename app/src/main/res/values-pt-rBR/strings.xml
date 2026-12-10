@@ -198,4 +198,9 @@
     <string name="donate_dialog_negativebutton_goog">Mais tarde</string>
     <string name="donate_purchase_pending_goog">Sua doação está pendente e poderá ser concluída ao reiniciar o aplicativo. Obrigado!</string>
     <string name="donate_thanks_goog">Obrigado pelo seu apoio!</string>
+    <string name="navigation_servers">Servidores</string>
+    <string name="navigation_public">Públicos</string>
+    <string name="navigation_channels">Canais</string>
+    <string name="navigation_more">Mais</string>
+    <string name="navigation_connect_first">Conecte-se a um servidor primeiro.</string>
 </resources>
