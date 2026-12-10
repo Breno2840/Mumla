@@ -56,7 +56,8 @@
         <FrameLayout
             android:id="@+id/target_panel"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="48dp"
+            android:background="?attr/colorSecondaryContainer">
 
             <View
                 android:layout_width="match_parent"
@@ -74,7 +75,8 @@
                 android:singleLine="true"
                 android:gravity="center_vertical"
                 android:textStyle="bold"
-                android:paddingLeft="16dp"\n                android:paddingRight="56dp"/>
+                android:paddingLeft="16dp"
+                android:paddingRight="56dp"/>
 
             <ImageView
                 android:id="@+id/target_panel_cancel"
@@ -83,7 +85,9 @@
                 app:srcCompat="@drawable/ic_action_delete_dark"
                 android:tint="?attr/colorOnSecondaryContainer"
                 android:layout_gravity="center_vertical|end"
-                android:padding="14dp"\n                android:contentDescription="@string/cancel"\n                android:background="?attr/selectableItemBackgroundBorderless"/>
+                android:padding="14dp"
+                android:contentDescription="@string/cancel_voice_target"
+                android:background="?attr/selectableItemBackgroundBorderless"/>
 
         </FrameLayout>
 
@@ -108,8 +112,11 @@
                 android:textAllCaps="false"
                 android:textStyle="bold"
                 android:textSize="14sp"
-                android:textColor="#858585"
-                android:background="?attr/selectableItemBackground"/>
+                android:textColor="?attr/colorOnPrimary"
+                app:backgroundTint="@drawable/ptt_button_tint"
+                app:cornerRadius="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
         </LinearLayout>
     </LinearLayout>
 
