@@ -1,7 +1,7 @@
 <resources>
     <style name="Theme.Mumla.Ocean" parent="Base.Theme.Mumla">
         <item name="colorPrimary">@color/ocean_dark_primary</item>
-        <item name="colorPrimaryDark">@color/ocean_dark_surface</item>
+        <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorOnPrimary">@color/ocean_dark_on_primary</item>
         <item name="colorSecondary">@color/ocean_dark_secondary</item>
         <item name="colorSurface">@color/ocean_dark_surface</item>
@@ -37,26 +37,35 @@
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Dark</item>
     </style>
 
+    <!-- Keep the app bar neutral in dark mode; palette color is reserved for accents. -->
+    <style name="TweakedAppBarLayout" parent="">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="android:theme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+    </style>
+
     <style name="Theme.Mumla" parent="Theme.Mumla.Ocean" />
     <style name="Theme.Mumla.Aqua" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimaryDark">@color/aqua_dark_surface</item>
+        <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/aqua_dark_primary</item><item name="colorOnPrimary">@color/aqua_dark_on_primary</item><item name="colorSecondary">@color/aqua_dark_secondary</item><item name="colorSurface">@color/aqua_dark_surface</item><item name="colorOnSurface">@color/aqua_dark_on_surface</item><item name="pttPressed">@color/aqua_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Sage" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimaryDark">@color/sage_dark_surface</item>
+        <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/sage_dark_primary</item><item name="colorOnPrimary">@color/sage_dark_on_primary</item><item name="colorSecondary">@color/sage_dark_secondary</item><item name="colorSurface">@color/sage_dark_surface</item><item name="colorOnSurface">@color/sage_dark_on_surface</item><item name="pttPressed">@color/sage_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Lavender" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimaryDark">@color/lavender_dark_surface</item>
+        <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/lavender_dark_primary</item><item name="colorOnPrimary">@color/lavender_dark_on_primary</item><item name="colorSecondary">@color/lavender_dark_secondary</item><item name="colorSurface">@color/lavender_dark_surface</item><item name="colorOnSurface">@color/lavender_dark_on_surface</item><item name="pttPressed">@color/lavender_dark_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Graphite" parent="Theme.Mumla.Ocean">
-        <item name="colorPrimaryDark">@color/graphite_dark_surface</item>
+        <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/graphite_dark_primary</item><item name="colorOnPrimary">@color/graphite_dark_on_primary</item><item name="colorSecondary">@color/graphite_dark_secondary</item><item name="colorSurface">@color/graphite_dark_surface</item><item name="colorOnSurface">@color/graphite_dark_on_surface</item><item name="pttPressed">@color/graphite_dark_ptt_pressed</item>
     </style>
 
-    <style name="TweakedAlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
-        <item name="colorPrimary">?attr/colorPrimary</item>
+    <!-- Preference ListPreference dialogs are AppCompat AlertDialogs. -->
+    <style name="TweakedAlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:textColorPrimary">@color/mumla_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/mumla_dark_text_secondary</item>
     </style>
     <style name="TweakedMaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorPrimary">?attr/colorPrimary</item>
@@ -65,6 +74,6 @@
     <style name="TweakedDialogPreference" parent="Preference.DialogPreference.Material" />
 
     <style name="Theme.Mumla.Dark.CardView" parent="CardView">
-        <item name="cardBackgroundColor">#202020</item>
+        <item name="cardBackgroundColor">#292E33</item>
     </style>
 </resources>
