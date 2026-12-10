@@ -244,4 +244,9 @@
     <string name="donate_foss">Donate</string>
     <string name="overlay_minimize">Minimize overlay</string>
     <string name="overlay_expand">Expand overlay</string>
+    <string name="navigation_servers">Servers</string>
+    <string name="navigation_public">Public</string>
+    <string name="navigation_channels">Channels</string>
+    <string name="navigation_more">More</string>
+    <string name="navigation_connect_first">Connect to a server first.</string>
 </resources>
