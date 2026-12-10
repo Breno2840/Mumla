@@ -9,8 +9,6 @@ import static se.lublin.mumla.Settings.PREF_THEME;
 import android.app.Application;
 import android.content.SharedPreferences;
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 
@@ -47,8 +45,7 @@ public class MumlaApplication extends Application implements SharedPreferences.O
                 setApplicationLocales(language.equals("system") ? getEmptyLocaleList() : forLanguageTags(language));
                 break;
             case PREF_THEME:
-                // Let the ListPreference dialog dismiss before AppCompat recreates activities.
-                new Handler(Looper.getMainLooper()).postDelayed(() -> applyTheme(preferences), 250);
+                // AppearanceSettingsFragment applies the new mode after its dialog closes.
                 break;
             case PREF_COLOR_THEME:
                 // Activities resolve the palette before inflating their views.
