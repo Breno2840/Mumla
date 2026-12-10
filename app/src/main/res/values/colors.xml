@@ -58,6 +58,7 @@
 
     <!-- Shared dark-mode neutrals with accessible text contrast -->
     <color name="mumla_dark_background">#181B1E</color>
+    <color name="mumla_dark_surface">#22262A</color>
     <color name="mumla_dark_surface_variant">#2C3136</color>
     <color name="mumla_dark_on_surface_variant">#C8D0D7</color>
     <color name="mumla_dark_outline">#89939C</color>
