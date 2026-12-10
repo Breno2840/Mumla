@@ -54,6 +54,7 @@ public class CertificateImportActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(se.lublin.mumla.app.MumlaApplication.resolveTheme(this));
         super.onCreate(savedInstanceState);
 
         Intent fileIntent = new Intent(Intent.ACTION_GET_CONTENT);
