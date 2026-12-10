@@ -134,4 +134,9 @@
     <string name="pref_show_user_count_summary">Shows the number of users in channel subtrees.</string>
     <string name="pref_start_up_in_pinned_mode">Pinned channels mode</string>
     <string name="pref_start_upIn_pinned_mode_sum">Enables \"Pinned channels\" mode after connecting (hides channels that are not pinned).</string>
+    <string name="settings_general_summary">Notifications, connection and app behavior.</string>
+    <string name="settings_authentication_summary">Certificates and identity used when connecting.</string>
+    <string name="settings_audio_summary">Microphone, transmission mode and push-to-talk.</string>
+    <string name="settings_appearance_summary">Color palette, theme, language and controls.</string>
+    <string name="settings_about_summary">Version, updates, contributors and licenses.</string>
 </resources>
