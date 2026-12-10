@@ -34,7 +34,6 @@
         android:background="?attr/colorSurface"
         app:itemIconTint="?attr/colorOnSurfaceVariant"
         app:itemTextColor="?attr/colorOnSurfaceVariant"
-        app:itemActiveIndicatorColor="?attr/colorSecondaryContainer"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/main_navigation" />
 
