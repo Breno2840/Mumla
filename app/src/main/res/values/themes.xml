@@ -6,6 +6,22 @@
         <item name="colorSecondary">@color/ocean_secondary</item>
         <item name="colorSurface">@color/ocean_surface</item>
         <item name="colorOnSurface">@color/ocean_on_surface</item>
+        <item name="colorPrimaryContainer">@color/ocean_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ocean_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/ocean_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ocean_on_primary_container</item>
+        <item name="colorTertiary">@color/ocean_secondary</item>
+        <item name="colorOnTertiary">@color/ocean_on_primary</item>
+        <item name="colorTertiaryContainer">@color/ocean_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/ocean_on_primary_container</item>
+        <item name="colorBackground">@color/ocean_surface</item>
+        <item name="colorOnBackground">@color/ocean_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
+        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
+        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
         <item name="alertDialogTheme">@style/TweakedAlertDialog</item>
         <item name="pttPressed">@color/ocean_ptt_pressed</item>
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Light</item>
@@ -27,6 +43,22 @@
         <item name="colorSecondary">@color/aqua_secondary</item>
         <item name="colorSurface">@color/aqua_surface</item>
         <item name="colorOnSurface">@color/aqua_on_surface</item>
+        <item name="colorPrimaryContainer">@color/aqua_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/aqua_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/aqua_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/aqua_on_primary_container</item>
+        <item name="colorTertiary">@color/aqua_secondary</item>
+        <item name="colorOnTertiary">@color/aqua_on_primary</item>
+        <item name="colorTertiaryContainer">@color/aqua_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/aqua_on_primary_container</item>
+        <item name="colorBackground">@color/aqua_surface</item>
+        <item name="colorOnBackground">@color/aqua_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
+        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
+        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/aqua_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Sage" parent="Base.Theme.Mumla">
@@ -35,6 +67,22 @@
         <item name="colorSecondary">@color/sage_secondary</item>
         <item name="colorSurface">@color/sage_surface</item>
         <item name="colorOnSurface">@color/sage_on_surface</item>
+        <item name="colorPrimaryContainer">@color/sage_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sage_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/sage_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sage_on_primary_container</item>
+        <item name="colorTertiary">@color/sage_secondary</item>
+        <item name="colorOnTertiary">@color/sage_on_primary</item>
+        <item name="colorTertiaryContainer">@color/sage_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sage_on_primary_container</item>
+        <item name="colorBackground">@color/sage_surface</item>
+        <item name="colorOnBackground">@color/sage_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
+        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
+        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/sage_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Lavender" parent="Base.Theme.Mumla">
@@ -43,6 +91,22 @@
         <item name="colorSecondary">@color/lavender_secondary</item>
         <item name="colorSurface">@color/lavender_surface</item>
         <item name="colorOnSurface">@color/lavender_on_surface</item>
+        <item name="colorPrimaryContainer">@color/lavender_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lavender_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/lavender_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/lavender_on_primary_container</item>
+        <item name="colorTertiary">@color/lavender_secondary</item>
+        <item name="colorOnTertiary">@color/lavender_on_primary</item>
+        <item name="colorTertiaryContainer">@color/lavender_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/lavender_on_primary_container</item>
+        <item name="colorBackground">@color/lavender_surface</item>
+        <item name="colorOnBackground">@color/lavender_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
+        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
+        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/lavender_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Graphite" parent="Base.Theme.Mumla">
@@ -51,6 +115,22 @@
         <item name="colorSecondary">@color/graphite_secondary</item>
         <item name="colorSurface">@color/graphite_surface</item>
         <item name="colorOnSurface">@color/graphite_on_surface</item>
+        <item name="colorPrimaryContainer">@color/graphite_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphite_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/graphite_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/graphite_on_primary_container</item>
+        <item name="colorTertiary">@color/graphite_secondary</item>
+        <item name="colorOnTertiary">@color/graphite_on_primary</item>
+        <item name="colorTertiaryContainer">@color/graphite_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/graphite_on_primary_container</item>
+        <item name="colorBackground">@color/graphite_surface</item>
+        <item name="colorOnBackground">@color/graphite_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
+        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
+        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/graphite_ptt_pressed</item>
     </style>
 
