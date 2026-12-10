@@ -56,6 +56,15 @@
     <color name="lavender_dark_primary">#CBB7E8</color><color name="lavender_dark_on_primary">#35244D</color><color name="lavender_dark_secondary">#CDBFE0</color><color name="lavender_dark_surface">#211D27</color><color name="lavender_dark_on_surface">#EAE3F0</color><color name="lavender_dark_ptt_pressed">#DDC9F5</color>
     <color name="graphite_dark_primary">#BBC7D2</color><color name="graphite_dark_on_primary">#29343E</color><color name="graphite_dark_secondary">#C0C9D1</color><color name="graphite_dark_surface">#1B2025</color><color name="graphite_dark_on_surface">#E3E7EB</color><color name="graphite_dark_ptt_pressed">#D0DAE4</color>
 
+    <!-- Shared dark-mode neutrals with accessible text contrast -->
+    <color name="mumla_dark_background">#101418</color>
+    <color name="mumla_dark_surface_variant">#293139</color>
+    <color name="mumla_dark_on_surface_variant">#C3CDD5</color>
+    <color name="mumla_dark_outline">#87939D</color>
+    <color name="mumla_dark_text_primary">#F1F4F6</color>
+    <color name="mumla_dark_text_secondary">#C2CBD2</color>
+    <color name="mumla_dark_navigation">#101418</color>
+
     <color name="hot_corner_highlight">#ff2079ab</color>
     <color name="ripple_talk_state_on">#ffcc0000</color>
     <color name="ripple_talk_state_off">#ffffffff</color>
