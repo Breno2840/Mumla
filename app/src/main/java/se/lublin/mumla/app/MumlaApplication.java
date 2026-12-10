@@ -8,12 +8,27 @@ import static se.lublin.mumla.Settings.PREF_THEME;
 
 import android.app.Application;
 import android.content.SharedPreferences;
+import android.content.Context;
+import androidx.preference.PreferenceManager;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.PreferenceManager;
 
 public class MumlaApplication extends Application implements SharedPreferences.OnSharedPreferenceChangeListener {
+    public static final String PREF_COLOR_THEME = "color_theme";
+
+    public static int resolveTheme(Context context) {
+        String palette = PreferenceManager.getDefaultSharedPreferences(context).getString(PREF_COLOR_THEME, "ocean");
+        switch (palette) {
+            case "aqua": return se.lublin.mumla.R.style.Theme_Mumla_Aqua;
+            case "sage": return se.lublin.mumla.R.style.Theme_Mumla_Sage;
+            case "lavender": return se.lublin.mumla.R.style.Theme_Mumla_Lavender;
+            case "graphite": return se.lublin.mumla.R.style.Theme_Mumla_Graphite;
+            case "ocean":
+            default: return se.lublin.mumla.R.style.Theme_Mumla_Ocean;
+        }
+    }
     @Override
     public void onCreate() {
         super.onCreate();
@@ -34,6 +49,9 @@ public class MumlaApplication extends Application implements SharedPreferences.O
                 break;
             case PREF_THEME:
                 applyTheme(preferences);
+                break;
+            case PREF_COLOR_THEME:
+                // Activities resolve the palette before inflating their views.
                 break;
         }
     }
