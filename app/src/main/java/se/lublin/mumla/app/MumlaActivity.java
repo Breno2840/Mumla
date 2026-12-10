@@ -120,6 +120,8 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
      * If specified, the provided integer drawer fragment ID is shown when the activity is created.
      */
     public static final String EXTRA_DRAWER_FRAGMENT = "drawer_fragment";
+    private static final String STATE_DRAWER_FRAGMENT = "state_drawer_fragment";
+    private int mCurrentDrawerFragmentId = DrawerAdapter.ITEM_FAVOURITES;
 
     private IMumlaService mService;
     private MumlaDatabase mDatabase;
@@ -354,6 +356,9 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeButtonEnabled(true);
 
+        if (savedInstanceState != null) {
+            mCurrentDrawerFragmentId = savedInstanceState.getInt(STATE_DRAWER_FRAGMENT, DrawerAdapter.ITEM_FAVOURITES);
+        }
         if (savedInstanceState == null) {
             if (getIntent() != null && getIntent().hasExtra(EXTRA_DRAWER_FRAGMENT)) {
                 loadDrawerFragment(getIntent().getIntExtra(EXTRA_DRAWER_FRAGMENT,
@@ -398,6 +403,12 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
         mDrawerToggle.syncState();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt(STATE_DRAWER_FRAGMENT, mCurrentDrawerFragmentId);
+        super.onSaveInstanceState(outState);
     }
 
     @Override
@@ -557,6 +568,7 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
             default:
                 return;
         }
+        mCurrentDrawerFragmentId = fragmentId;
         Fragment fragment = Fragment.instantiate(this, fragmentClass.getName(), args);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.content_frame, fragment, fragmentClass.getName())
