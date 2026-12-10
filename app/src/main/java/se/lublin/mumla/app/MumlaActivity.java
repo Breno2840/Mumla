@@ -88,6 +88,7 @@ import se.lublin.humla.util.HumlaException;
 import se.lublin.humla.util.HumlaObserver;
 import se.lublin.humla.util.MumbleURLParser;
 import se.lublin.mumla.BuildConfig;
+import se.lublin.mumla.app.MumlaApplication;
 import se.lublin.mumla.R;
 import se.lublin.mumla.Settings;
 import se.lublin.mumla.channel.AccessTokenFragment;
@@ -262,6 +263,7 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(MumlaApplication.resolveTheme(this));
         mSettings = Settings.getInstance(this);
 
         super.onCreate(savedInstanceState);
