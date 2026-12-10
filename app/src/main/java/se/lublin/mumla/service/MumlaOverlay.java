@@ -49,6 +49,7 @@ public class MumlaOverlay {
     public static final int DEFAULT_WIDTH = 200;
     public static final int DEFAULT_HEIGHT = 240;
     private static final int BUBBLE_SIZE_DP = 64;
+    private static final int BUBBLE_WINDOW_PADDING_DP = 16;
     private static final long HOLD_DELAY_MS = 350L;
 
     private final MumlaService mService;
@@ -272,8 +273,8 @@ public class MumlaOverlay {
             wm.removeView(mOverlayView);
             mMinimized = true;
             updateBubblePulse();
-            mOverlayParams.width = dp(BUBBLE_SIZE_DP);
-            mOverlayParams.height = dp(BUBBLE_SIZE_DP);
+            mOverlayParams.width = dp(BUBBLE_SIZE_DP + BUBBLE_WINDOW_PADDING_DP);
+            mOverlayParams.height = dp(BUBBLE_SIZE_DP + BUBBLE_WINDOW_PADDING_DP);
             wm.addView(mBubbleView, mOverlayParams);
         } catch (IllegalArgumentException e) {
             Log.w(TAG, "Unable to minimize overlay", e);
@@ -325,9 +326,9 @@ public class MumlaOverlay {
                 mBubblePulseAnimator.addUpdateListener(animation -> {
                     float pulse = (Float) animation.getAnimatedValue();
                     float scale = 1f + (0.10f * pulse);
-                    mBubbleView.setScaleX(scale);
-                    mBubbleView.setScaleY(scale);
-                    mBubbleView.setAlpha(0.88f + (0.12f * pulse));
+                    mBubbleLetter.setScaleX(scale);
+                    mBubbleLetter.setScaleY(scale);
+                    mBubbleLetter.setAlpha(0.88f + (0.12f * pulse));
                 });
                 mBubblePulseAnimator.start();
             }
@@ -342,9 +343,9 @@ public class MumlaOverlay {
             mBubblePulseAnimator = null;
         }
         if (mBubbleView != null) {
-            mBubbleView.setScaleX(1f);
-            mBubbleView.setScaleY(1f);
-            mBubbleView.setAlpha(1f);
+            mBubbleLetter.setScaleX(1f);
+            mBubbleLetter.setScaleY(1f);
+            mBubbleLetter.setAlpha(1f);
         }
     }
 
