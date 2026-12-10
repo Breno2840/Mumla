@@ -29,8 +29,6 @@
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
         <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
         <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
-        <item name="alertDialogTheme">@style/TweakedAlertDialog</item>
-        <item name="materialAlertDialogTheme">@style/TweakedMaterialAlertDialog</item>
         <item name="pttPressed">@color/ocean_ptt_pressed</item>
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Light</item>
         <item name="windowActionModeOverlay">true</item>
