@@ -262,8 +262,11 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     };
 
     @Override
+    private int appliedPaletteTheme;
+
     protected void onCreate(Bundle savedInstanceState) {
-        setTheme(MumlaApplication.resolveTheme(this));
+        appliedPaletteTheme = MumlaApplication.resolveTheme(this);
+        setTheme(appliedPaletteTheme);
         mSettings = Settings.getInstance(this);
 
         super.onCreate(savedInstanceState);
@@ -400,6 +403,11 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     @Override
     protected void onResume() {
         super.onResume();
+        int selectedPaletteTheme = MumlaApplication.resolveTheme(this);
+        if (selectedPaletteTheme != appliedPaletteTheme) {
+            recreate();
+            return;
+        }
         Intent connectIntent = new Intent(this, MumlaService.class);
         bindService(connectIntent, mConnection, 0);
     }
