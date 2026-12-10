@@ -169,4 +169,22 @@
     <string name="grant_perm_notifications">Conceda permissão para enviar notificações.</string>
     <string name="image_confirm_send">Enviar esta imagem?</string>
     <string name="shout_include_linked">Gritar para canais vinculados</string>
+
+    <string name="no_ptt_key">Nenhuma tecla</string>
+    <string name="app_news">Novidades</string>
+    <string name="app_news_summary">Ver as atualizações mais recentes</string>
+    <string name="app_news_footer_on_startup">Estas novidades também podem ser consultadas na página Sobre.</string>
+    <string name="app_news_items_v3_7_0">• O Mumla foi atualizado para oferecer suporte ao Android 15 e 16 (API 35 e 36).\n
+• Agora é necessário ter o Android 5.0 (API 21) ou superior.\n
+• A aparência foi modernizada para acompanhar os modos claro e escuro do sistema.\n
+• A tela de configurações foi adaptada às APIs mais recentes.\n
+• Foi adicionada a opção de escolher o idioma no aplicativo.\n</string>
+    <string name="app_news_items_v3_7_1">• Atualização menor, com foco principalmente em traduções. Obrigado a todos os colaboradores!\n</string>
+    <string name="app_news_items_v3_7_2">• Corrigida uma possível falha ao iniciar o aplicativo.\n
+• Adicionadas algumas traduções. Obrigado a todos os colaboradores!\n</string>
+    <string name="app_news_items_v3_7_3">• O atalho de pressionar para falar agora fica visível no Android 12 ou superior, tanto em fundos claros quanto escuros.\n
+• O botão Voltar voltou a pedir confirmação antes de desconectar do servidor no Android 16 ou superior.\n</string>
+    <string name="overlay_minimize">Minimizar sobreposição</string>
+    <string name="overlay_expand">Expandir sobreposição</string>
+    <string name="donate_foss">Doar</string>
 </resources>
