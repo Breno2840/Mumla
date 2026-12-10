@@ -37,11 +37,6 @@
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Dark</item>
     </style>
 
-    <style name="TweakedAppBarLayout" parent="">
-        <item name="android:background">?attr/colorPrimary</item>
-        <item name="android:theme">@style/ThemeOverlay.Material3.Light.ActionBar</item>
-    </style>
-
     <style name="Theme.Mumla" parent="Theme.Mumla.Ocean" />
     <style name="Theme.Mumla.Aqua" parent="Theme.Mumla.Ocean">
         <item name="colorPrimaryDark">@color/aqua_dark_surface</item>
