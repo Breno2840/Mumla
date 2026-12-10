@@ -6,6 +6,7 @@ import static se.lublin.mumla.Settings.PREF_LANGUAGE;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import androidx.preference.ListPreference;
 
@@ -17,6 +18,24 @@ public class AppearanceSettingsFragment extends MumlaPreferenceFragment {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.settings_appearance, rootKey);
+
+        ListPreference appearancePreference = findPreference("theme");
+        if (appearancePreference != null) {
+            appearancePreference.setOnPreferenceChangeListener((preference, newValue) -> {
+                String mode = String.valueOf(newValue);
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (!isAdded()) return;
+                    if ("forceLight".equals(mode)) {
+                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+                    } else if ("forceDark".equals(mode)) {
+                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+                    } else {
+                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+                    }
+                }, 400);
+                return true;
+            });
+        }
 
         ListPreference colorThemePreference = findPreference("color_theme");
         if (colorThemePreference != null) {
