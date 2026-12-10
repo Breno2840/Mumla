@@ -19,6 +19,8 @@ package se.lublin.mumla.app;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.content.res.ColorStateList;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -148,9 +150,10 @@ public class DrawerAdapter extends ArrayAdapter<DrawerAdapter.DrawerRow> {
             boolean enabled = isEnabled(position);
 
             // Set text and icon color+alpha based on enabled/disabled state
-            int textColor = title.getCurrentTextColor();
-            textColor &= 0x00FFFFFF; // Clear alpha bits
-            textColor |= enabled ? 0xFF000000 : 0x55000000; // Set alpha bits depending on whether the state is enabled or disabled
+            TypedValue colorValue = new TypedValue();
+            getContext().getTheme().resolveAttribute(com.google.android.material.R.attr.colorOnSurface, colorValue, true);
+            int textColor = colorValue.data;
+            if (!enabled) textColor = (textColor & 0x00FFFFFF) | 0x66000000;
             title.setTextColor(textColor);
             icon.setColorFilter(textColor, PorterDuff.Mode.MULTIPLY);
 
