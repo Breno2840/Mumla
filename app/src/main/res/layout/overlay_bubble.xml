@@ -7,19 +7,28 @@
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/overlay_bubble_letter"
-    android:layout_width="64dp"
-    android:layout_height="64dp"
-    android:background="@drawable/overlay_bubble_background"
-    android:clipToOutline="true"
-    android:outlineProvider="background"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="80dp"
+    android:layout_height="80dp"
     android:clickable="true"
-    android:contentDescription="@string/overlay_expand"
-    android:fontFamily="sans-serif-medium"
-    android:gravity="center"
-    android:includeFontPadding="false"
-    android:text="M"
-    android:textColor="#FFFFFF"
-    android:textSize="25sp"
-    android:textStyle="bold" />
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <TextView
+        android:id="@+id/overlay_bubble_letter"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:background="@drawable/overlay_bubble_background"
+        android:clipToOutline="true"
+        android:outlineProvider="background"
+        android:clickable="false"
+        android:contentDescription="@string/overlay_expand"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="M"
+        android:textColor="#FFFFFF"
+        android:textSize="25sp"
+        android:textStyle="bold" />
+</FrameLayout>
