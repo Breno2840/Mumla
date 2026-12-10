@@ -22,6 +22,15 @@
     <string name="inputMethodPtt">Push-to-talk</string>
     <string name="inputMethodContinuous">Continuous</string>
 
+    <!-- Color palettes -->
+    <string name="color_theme">Paleta de cores</string>
+    <string name="color_theme_summary">Escolha as cores principais do aplicativo.</string>
+    <string name="color_theme_ocean">Oceano</string>
+    <string name="color_theme_aqua">Água</string>
+    <string name="color_theme_sage">Sálvia</string>
+    <string name="color_theme_lavender">Lavanda</string>
+    <string name="color_theme_graphite">Grafite</string>
+
     <!-- Theme names -->
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
