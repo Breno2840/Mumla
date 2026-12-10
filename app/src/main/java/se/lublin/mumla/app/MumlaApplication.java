@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.preference.PreferenceManager;
 
 public class MumlaApplication extends Application implements SharedPreferences.OnSharedPreferenceChangeListener {
     public static final String PREF_COLOR_THEME = "color_theme";
