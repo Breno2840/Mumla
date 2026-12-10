@@ -470,13 +470,9 @@ public class MumlaActivity extends AppCompatActivity implements
         return super.onKeyUp(keyCode, event);
     }
 
-    @Override
     private void stopPushToTalkForNavigation() {
-        if (getService() != null && getService().isConnected()) {
-            IHumlaSession session = getService().HumlaSession();
-            if (session.isTalking() && !mSettings.isPushToTalkToggle()) {
-                session.setTalkingState(false);
-            }
+        if (mService != null && mService.isConnected() && !mSettings.isPushToTalkToggle()) {
+            mService.onTalkKeyUp();
         }
     }
 
