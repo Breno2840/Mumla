@@ -45,6 +45,17 @@
         <item>8000</item>
     </string-array>
 
+    <string-array name="colorThemeNames">
+        <item>@string/color_theme_ocean</item>
+        <item>@string/color_theme_aqua</item>
+        <item>@string/color_theme_sage</item>
+        <item>@string/color_theme_lavender</item>
+        <item>@string/color_theme_graphite</item>
+    </string-array>
+    <string-array name="colorThemeValues">
+        <item>ocean</item><item>aqua</item><item>sage</item><item>lavender</item><item>graphite</item>
+    </string-array>
+
     <string-array name="themeNames">
         <item>@string/theme_system</item>
         <item>@string/theme_light</item>
