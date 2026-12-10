@@ -28,8 +28,8 @@
         <item name="colorOnTertiaryContainer">@color/mumla_dark_text_primary</item>
         <item name="colorBackground">@color/mumla_dark_background</item>
         <item name="colorOnBackground">@color/mumla_dark_text_primary</item>
-        <item name="colorInverseSurface">@color/mumla_dark_text_primary</item>
-        <item name="colorInverseOnSurface">@color/mumla_dark_background</item>
+        <item name="colorSurfaceInverse">@color/mumla_dark_text_primary</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_dark_background</item>
 
         <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnPrimaryContainer">@color/ocean_dark_on_surface</item>
