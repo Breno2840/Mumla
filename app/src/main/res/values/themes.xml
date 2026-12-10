@@ -14,7 +14,7 @@
         <item name="colorOnTertiary">@color/ocean_on_primary</item>
         <item name="colorTertiaryContainer">@color/ocean_primary_container</item>
         <item name="colorOnTertiaryContainer">@color/ocean_on_primary_container</item>
-        <item name="colorBackground">@color/ocean_surface</item>
+        <item name="android:colorBackground">@color/ocean_surface</item>
         <item name="colorOnBackground">@color/ocean_on_surface</item>
         <item name="colorSurfaceDim">@color/ocean_surface</item>
         <item name="colorSurfaceBright">@color/ocean_surface</item>
@@ -27,8 +27,8 @@
         <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_outline</item>
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
-        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
+        <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
         <item name="alertDialogTheme">@style/TweakedAlertDialog</item>
         <item name="pttPressed">@color/ocean_ptt_pressed</item>
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Light</item>
@@ -58,7 +58,7 @@
         <item name="colorOnTertiary">@color/aqua_on_primary</item>
         <item name="colorTertiaryContainer">@color/aqua_primary_container</item>
         <item name="colorOnTertiaryContainer">@color/aqua_on_primary_container</item>
-        <item name="colorBackground">@color/aqua_surface</item>
+        <item name="android:colorBackground">@color/aqua_surface</item>
         <item name="colorOnBackground">@color/aqua_on_surface</item>
         <item name="colorSurfaceDim">@color/aqua_surface</item>
         <item name="colorSurfaceBright">@color/aqua_surface</item>
@@ -71,8 +71,8 @@
         <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_outline</item>
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
-        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
+        <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/aqua_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Sage" parent="Base.Theme.Mumla">
@@ -89,7 +89,7 @@
         <item name="colorOnTertiary">@color/sage_on_primary</item>
         <item name="colorTertiaryContainer">@color/sage_primary_container</item>
         <item name="colorOnTertiaryContainer">@color/sage_on_primary_container</item>
-        <item name="colorBackground">@color/sage_surface</item>
+        <item name="android:colorBackground">@color/sage_surface</item>
         <item name="colorOnBackground">@color/sage_on_surface</item>
         <item name="colorSurfaceDim">@color/sage_surface</item>
         <item name="colorSurfaceBright">@color/sage_surface</item>
@@ -102,8 +102,8 @@
         <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_outline</item>
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
-        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
+        <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/sage_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Lavender" parent="Base.Theme.Mumla">
@@ -120,7 +120,7 @@
         <item name="colorOnTertiary">@color/lavender_on_primary</item>
         <item name="colorTertiaryContainer">@color/lavender_primary_container</item>
         <item name="colorOnTertiaryContainer">@color/lavender_on_primary_container</item>
-        <item name="colorBackground">@color/lavender_surface</item>
+        <item name="android:colorBackground">@color/lavender_surface</item>
         <item name="colorOnBackground">@color/lavender_on_surface</item>
         <item name="colorSurfaceDim">@color/lavender_surface</item>
         <item name="colorSurfaceBright">@color/lavender_surface</item>
@@ -133,8 +133,8 @@
         <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_outline</item>
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
-        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
+        <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/lavender_ptt_pressed</item>
     </style>
     <style name="Theme.Mumla.Graphite" parent="Base.Theme.Mumla">
@@ -151,7 +151,7 @@
         <item name="colorOnTertiary">@color/graphite_on_primary</item>
         <item name="colorTertiaryContainer">@color/graphite_primary_container</item>
         <item name="colorOnTertiaryContainer">@color/graphite_on_primary_container</item>
-        <item name="colorBackground">@color/graphite_surface</item>
+        <item name="android:colorBackground">@color/graphite_surface</item>
         <item name="colorOnBackground">@color/graphite_on_surface</item>
         <item name="colorSurfaceDim">@color/graphite_surface</item>
         <item name="colorSurfaceBright">@color/graphite_surface</item>
@@ -164,8 +164,8 @@
         <item name="colorOnSurfaceVariant">@color/mumla_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_outline</item>
         <item name="colorOutlineVariant">@color/mumla_outline_variant</item>
-        <item name="colorInverseSurface">@color/mumla_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/mumla_inverse_on_surface</item>
+        <item name="colorSurfaceInverse">@color/mumla_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/mumla_inverse_on_surface</item>
         <item name="pttPressed">@color/graphite_ptt_pressed</item>
     </style>
 
