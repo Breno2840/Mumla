@@ -105,4 +105,9 @@
     <string name="pref_show_user_count_summary">Mostra o número de usuários nas árvores de canais.</string>
     <string name="pref_start_up_in_pinned_mode">Modo de canais fixados</string>
     <string name="pref_start_upIn_pinned_mode_sum">Ativa o modo de canais fixados após conectar e oculta os demais canais.</string>
+    <string name="settings_general_summary">Notificações, conexão e comportamento do aplicativo.</string>
+    <string name="settings_authentication_summary">Certificados e identidade usados nas conexões.</string>
+    <string name="settings_audio_summary">Microfone, modo de transmissão e botão para falar.</string>
+    <string name="settings_appearance_summary">Paleta de cores, tema, idioma e controles.</string>
+    <string name="settings_about_summary">Versão, novidades, colaboradores e licenças.</string>
 </resources>
