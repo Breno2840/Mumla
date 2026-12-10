@@ -20,6 +20,16 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <ListPreference
+        android:key="color_theme"
+        android:defaultValue="ocean"
+        android:entries="@array/colorThemeNames"
+        android:entryValues="@array/colorThemeValues"
+        app:useSimpleSummaryProvider="true"
+        android:title="@string/color_theme"
+        android:summary="@string/color_theme_summary"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
         android:key="theme"
         android:defaultValue="system"
         android:entries="@array/themeNames"
