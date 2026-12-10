@@ -73,6 +73,7 @@ public class CertificateExportActivity extends AppCompatActivity implements Dial
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(se.lublin.mumla.app.MumlaApplication.resolveTheme(this));
         super.onCreate(savedInstanceState);
         mDatabase = new MumlaSQLiteDatabase(this);
         mCertificates = mDatabase.getCertificates();
