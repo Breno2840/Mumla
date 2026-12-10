@@ -50,20 +50,20 @@
     <color name="graphite_ptt_pressed">#3D464F</color>
 
     <!-- Dark palette colors -->
-    <color name="ocean_dark_primary">#AFC9DE</color><color name="ocean_dark_on_primary">#243746</color><color name="ocean_dark_secondary">#B6C8D6</color><color name="ocean_dark_surface">#1B1E22</color><color name="ocean_dark_on_surface">#E5E9ED</color><color name="ocean_dark_ptt_pressed">#C8D9E7</color>
-    <color name="aqua_dark_primary">#A4D0CC</color><color name="aqua_dark_on_primary">#203A39</color><color name="aqua_dark_secondary">#B7D2CF</color><color name="aqua_dark_surface">#1B1E22</color><color name="aqua_dark_on_surface">#E5E9ED</color><color name="aqua_dark_ptt_pressed">#C2DFDC</color>
-    <color name="sage_dark_primary">#B7CDB8</color><color name="sage_dark_on_primary">#293A2B</color><color name="sage_dark_secondary">#C2D2C3</color><color name="sage_dark_surface">#1B1E22</color><color name="sage_dark_on_surface">#E5E9ED</color><color name="sage_dark_ptt_pressed">#CFDFD0</color>
-    <color name="lavender_dark_primary">#C9BCE0</color><color name="lavender_dark_on_primary">#392F48</color><color name="lavender_dark_secondary">#D0C5E0</color><color name="lavender_dark_surface">#1B1E22</color><color name="lavender_dark_on_surface">#E5E9ED</color><color name="lavender_dark_ptt_pressed">#DED2EF</color>
-    <color name="graphite_dark_primary">#C1CBD4</color><color name="graphite_dark_on_primary">#303941</color><color name="graphite_dark_secondary">#C8D0D8</color><color name="graphite_dark_surface">#1B1E22</color><color name="graphite_dark_on_surface">#E5E9ED</color><color name="graphite_dark_ptt_pressed">#D4DCE4</color>
+    <color name="ocean_dark_primary">#C5CCD3</color><color name="ocean_dark_on_primary">#30363C</color><color name="ocean_dark_secondary">#C1C8CF</color><color name="ocean_dark_surface">#22262A</color><color name="ocean_dark_on_surface">#F0F2F4</color><color name="ocean_dark_ptt_pressed">#D5DCE2</color>
+    <color name="aqua_dark_primary">#A8CBC8</color><color name="aqua_dark_on_primary">#243A39</color><color name="aqua_dark_secondary">#B7D3D0</color><color name="aqua_dark_surface">#22262A</color><color name="aqua_dark_on_surface">#F0F2F4</color><color name="aqua_dark_ptt_pressed">#C6DFDC</color>
+    <color name="sage_dark_primary">#B9CDBA</color><color name="sage_dark_on_primary">#2C3B2D</color><color name="sage_dark_secondary">#C6D4C7</color><color name="sage_dark_surface">#22262A</color><color name="sage_dark_on_surface">#F0F2F4</color><color name="sage_dark_ptt_pressed">#D1E0D2</color>
+    <color name="lavender_dark_primary">#C9BDDE</color><color name="lavender_dark_on_primary">#3A3048</color><color name="lavender_dark_secondary">#D2C8E2</color><color name="lavender_dark_surface">#22262A</color><color name="lavender_dark_on_surface">#F0F2F4</color><color name="lavender_dark_ptt_pressed">#E0D6EF</color>
+    <color name="graphite_dark_primary">#C5CDD4</color><color name="graphite_dark_on_primary">#30383F</color><color name="graphite_dark_secondary">#CBD2D9</color><color name="graphite_dark_surface">#22262A</color><color name="graphite_dark_on_surface">#F0F2F4</color><color name="graphite_dark_ptt_pressed">#D9E0E6</color>
 
     <!-- Shared dark-mode neutrals with accessible text contrast -->
-    <color name="mumla_dark_background">#15181B</color>
-    <color name="mumla_dark_surface_variant">#2A2F35</color>
+    <color name="mumla_dark_background">#181B1E</color>
+    <color name="mumla_dark_surface_variant">#2C3136</color>
     <color name="mumla_dark_on_surface_variant">#C8D0D7</color>
     <color name="mumla_dark_outline">#89939C</color>
-    <color name="mumla_dark_text_primary">#F1F3F5</color>
+    <color name="mumla_dark_text_primary">#F0F2F4</color>
     <color name="mumla_dark_text_secondary">#C5CDD4</color>
-    <color name="mumla_dark_navigation">#15181B</color>
+    <color name="mumla_dark_navigation">#181B1E</color>
 
     <color name="hot_corner_highlight">#ff2079ab</color>
     <color name="ripple_talk_state_on">#ffcc0000</color>
