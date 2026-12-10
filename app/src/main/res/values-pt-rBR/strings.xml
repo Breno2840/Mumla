@@ -187,4 +187,11 @@
     <string name="overlay_minimize">Minimizar sobreposição</string>
     <string name="overlay_expand">Expandir sobreposição</string>
     <string name="donate_foss">Doar</string>
+
+    <string name="donate_dialog_title_goog">Gostando do Mumla?</string>
+    <string name="donate_dialog_message_goog">Obrigado por usar o Mumla! Considere fazer uma pequena doação para ajudar a manter o projeto e remover esta mensagem.</string>
+    <string name="donate_dialog_positivebutton_goog">Apoiar o Mumla</string>
+    <string name="donate_dialog_negativebutton_goog">Mais tarde</string>
+    <string name="donate_purchase_pending_goog">Sua doação está pendente e poderá ser concluída ao reiniciar o aplicativo. Obrigado!</string>
+    <string name="donate_thanks_goog">Obrigado pelo seu apoio!</string>
 </resources>
