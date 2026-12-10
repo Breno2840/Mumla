@@ -5,10 +5,22 @@
         <item name="colorSecondary">@color/ocean_dark_secondary</item>
         <item name="colorSurface">@color/ocean_dark_surface</item>
         <item name="colorOnSurface">@color/ocean_dark_on_surface</item>
+        <item name="colorSurfaceVariant">@color/mumla_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/mumla_dark_outline</item>
+        <item name="colorPrimaryContainer">@color/ocean_dark_surface</item>
+        <item name="colorOnPrimaryContainer">@color/ocean_dark_on_surface</item>
+        <item name="colorSecondaryContainer">@color/mumla_dark_surface_variant</item>
+        <item name="colorOnSecondaryContainer">@color/mumla_dark_text_primary</item>
+        <item name="android:colorBackground">@color/mumla_dark_background</item>
+        <item name="android:windowBackground">@color/mumla_dark_background</item>
+        <item name="android:textColorPrimary">@color/mumla_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/mumla_dark_text_secondary</item>
+        <item name="android:textColorHint">@color/mumla_dark_text_secondary</item>
+        <item name="android:statusBarColor">@color/mumla_dark_background</item>
+        <item name="android:navigationBarColor">@color/mumla_dark_navigation</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="pttPressed">@color/ocean_dark_ptt_pressed</item>
-        <!-- Fix text color in drawer -->
-        <item name="android:textColorPrimaryInverse">#dddddd</item>
-        <item name="android:textColorSecondaryInverse">#dddddd</item>
 
         <!-- Dark primary color is too dark for dialog buttons (on dark background). We tweak old
              style, material style, and old preference dialogs to use a higher-contrast primary -->
@@ -40,7 +52,7 @@
         <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
     <style name="TweakedMaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">@color/md_theme_dark_primary_lighter_more</item>
+        <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
     <!-- forcing preference dialogs to use the Material builder -->
     <style name="TweakedDialogPreference" parent="Preference.DialogPreference.Material" />
