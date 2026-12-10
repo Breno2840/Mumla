@@ -7,6 +7,15 @@
     <string name="color_theme_sage">Sálvia</string>
     <string name="color_theme_lavender">Lavanda</string>
     <string name="color_theme_graphite">Grafite</string>
+    <string name="inputMethodVoice">Atividade de voz</string>
+    <string name="inputMethodPtt">Pressione para falar</string>
+    <string name="inputMethodContinuous">Contínuo</string>
+    <string name="hot_corner_none">Desativado</string>
+    <string name="hot_corner_top_left">↖ Superior esquerdo</string>
+    <string name="hot_corner_bottom_left">↙ Inferior esquerdo</string>
+    <string name="hot_corner_top_right">Superior direito ↗</string>
+    <string name="hot_corner_bottom_right">Inferior direito ↘</string>
+    <string name="defaultUsernameDefault">Usuário_Mumla</string>
     <string name="theme_system">Padrão do sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
