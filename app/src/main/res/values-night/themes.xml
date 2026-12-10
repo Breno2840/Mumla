@@ -26,7 +26,7 @@
         <item name="colorOnTertiary">@color/ocean_dark_on_primary</item>
         <item name="colorTertiaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnTertiaryContainer">@color/mumla_dark_text_primary</item>
-        <item name="colorBackground">@color/mumla_dark_background</item>
+        <item name="android:colorBackground">@color/mumla_dark_background</item>
         <item name="colorOnBackground">@color/mumla_dark_text_primary</item>
         <item name="colorSurfaceInverse">@color/mumla_dark_text_primary</item>
         <item name="colorOnSurfaceInverse">@color/mumla_dark_background</item>
