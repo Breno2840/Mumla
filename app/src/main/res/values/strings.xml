@@ -79,7 +79,10 @@
     <string name="server_match_description">Mumla can automatically find you an empty server, optimizing for location, version, and latency.</string>
 
     <!-- Common -->
-    <string name="no_servers">Press \'Add\' from the action bar to add a server first.</string>
+    <string name="servers_title">Your servers</string>
+    <string name="servers_subtitle">Your saved Mumble connections, all in one place.</string>
+    <string name="more_options">More options</string>
+    <string name="no_servers">No servers saved yet.\nAdd a server to get started.</string>
     <string name="server_password">Password</string>
     <string name="server_username">Username</string>
     <string name="server_port">Port</string>
