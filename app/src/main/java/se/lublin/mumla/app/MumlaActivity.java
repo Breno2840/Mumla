@@ -452,7 +452,9 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         MenuItem disconnectButton = menu.findItem(R.id.action_disconnect);
-        disconnectButton.setVisible(mService != null && mService.isConnected());
+        if (disconnectButton != null) {
+            disconnectButton.setVisible(mService != null && mService.isConnected());
+        }
 
         return super.onPrepareOptionsMenu(menu);
     }
@@ -469,10 +471,13 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
         if (mDrawerToggle.onOptionsItemSelected(item))
             return true;
         if (item.getItemId() == R.id.action_disconnect) {
-            getService().disconnect();
+            if (mService != null && mService.isConnected()) {
+                mService.disconnect();
+            }
             return true;
         }
-        return false;
+        // Let fragments handle their own toolbar actions (Add server, Quick Connect, etc.).
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
