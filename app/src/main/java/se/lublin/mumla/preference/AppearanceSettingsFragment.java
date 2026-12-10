@@ -4,8 +4,10 @@ import static java.util.Locale.forLanguageTag;
 import static se.lublin.mumla.Settings.PREF_LANGUAGE;
 
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatDelegate;
+import android.os.Handler;
+import android.os.Looper;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.ListPreference;
 
 import java.util.Locale;
@@ -52,6 +54,5 @@ public class AppearanceSettingsFragment extends MumlaPreferenceFragment {
             languagePreference.setEntries(listNames);
             languagePreference.setEntryValues(listCodes);
         }
-
     }
 }
