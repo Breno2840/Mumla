@@ -50,20 +50,20 @@
     <color name="graphite_ptt_pressed">#3D464F</color>
 
     <!-- Dark palette colors -->
-    <color name="ocean_dark_primary">#A7C8E2</color><color name="ocean_dark_on_primary">#12344C</color><color name="ocean_dark_secondary">#B4CAD8</color><color name="ocean_dark_surface">#171F25</color><color name="ocean_dark_on_surface">#E1E8ED</color><color name="ocean_dark_ptt_pressed">#C5DDED</color>
-    <color name="aqua_dark_primary">#8DD5D1</color><color name="aqua_dark_on_primary">#003737</color><color name="aqua_dark_secondary">#A5CFCA</color><color name="aqua_dark_surface">#142322</color><color name="aqua_dark_on_surface">#DFEEEC</color><color name="aqua_dark_ptt_pressed">#B2E4DF</color>
-    <color name="sage_dark_primary">#A7D0AE</color><color name="sage_dark_on_primary">#173A20</color><color name="sage_dark_secondary">#B8D0BA</color><color name="sage_dark_surface">#1A211B</color><color name="sage_dark_on_surface">#E3EAE1</color><color name="sage_dark_ptt_pressed">#C0DFC5</color>
-    <color name="lavender_dark_primary">#CBB7E8</color><color name="lavender_dark_on_primary">#35244D</color><color name="lavender_dark_secondary">#CDBFE0</color><color name="lavender_dark_surface">#211D27</color><color name="lavender_dark_on_surface">#EAE3F0</color><color name="lavender_dark_ptt_pressed">#DDC9F5</color>
-    <color name="graphite_dark_primary">#BBC7D2</color><color name="graphite_dark_on_primary">#29343E</color><color name="graphite_dark_secondary">#C0C9D1</color><color name="graphite_dark_surface">#1B2025</color><color name="graphite_dark_on_surface">#E3E7EB</color><color name="graphite_dark_ptt_pressed">#D0DAE4</color>
+    <color name="ocean_dark_primary">#AFC9DE</color><color name="ocean_dark_on_primary">#243746</color><color name="ocean_dark_secondary">#B6C8D6</color><color name="ocean_dark_surface">#1B1E22</color><color name="ocean_dark_on_surface">#E5E9ED</color><color name="ocean_dark_ptt_pressed">#C8D9E7</color>
+    <color name="aqua_dark_primary">#A4D0CC</color><color name="aqua_dark_on_primary">#203A39</color><color name="aqua_dark_secondary">#B7D2CF</color><color name="aqua_dark_surface">#1B1E22</color><color name="aqua_dark_on_surface">#E5E9ED</color><color name="aqua_dark_ptt_pressed">#C2DFDC</color>
+    <color name="sage_dark_primary">#B7CDB8</color><color name="sage_dark_on_primary">#293A2B</color><color name="sage_dark_secondary">#C2D2C3</color><color name="sage_dark_surface">#1B1E22</color><color name="sage_dark_on_surface">#E5E9ED</color><color name="sage_dark_ptt_pressed">#CFDFD0</color>
+    <color name="lavender_dark_primary">#C9BCE0</color><color name="lavender_dark_on_primary">#392F48</color><color name="lavender_dark_secondary">#D0C5E0</color><color name="lavender_dark_surface">#1B1E22</color><color name="lavender_dark_on_surface">#E5E9ED</color><color name="lavender_dark_ptt_pressed">#DED2EF</color>
+    <color name="graphite_dark_primary">#C1CBD4</color><color name="graphite_dark_on_primary">#303941</color><color name="graphite_dark_secondary">#C8D0D8</color><color name="graphite_dark_surface">#1B1E22</color><color name="graphite_dark_on_surface">#E5E9ED</color><color name="graphite_dark_ptt_pressed">#D4DCE4</color>
 
     <!-- Shared dark-mode neutrals with accessible text contrast -->
-    <color name="mumla_dark_background">#101418</color>
-    <color name="mumla_dark_surface_variant">#293139</color>
-    <color name="mumla_dark_on_surface_variant">#C3CDD5</color>
-    <color name="mumla_dark_outline">#87939D</color>
-    <color name="mumla_dark_text_primary">#F1F4F6</color>
-    <color name="mumla_dark_text_secondary">#C2CBD2</color>
-    <color name="mumla_dark_navigation">#101418</color>
+    <color name="mumla_dark_background">#15181B</color>
+    <color name="mumla_dark_surface_variant">#2A2F35</color>
+    <color name="mumla_dark_on_surface_variant">#C8D0D7</color>
+    <color name="mumla_dark_outline">#89939C</color>
+    <color name="mumla_dark_text_primary">#F1F3F5</color>
+    <color name="mumla_dark_text_secondary">#C5CDD4</color>
+    <color name="mumla_dark_navigation">#15181B</color>
 
     <color name="hot_corner_highlight">#ff2079ab</color>
     <color name="ripple_talk_state_on">#ffcc0000</color>
