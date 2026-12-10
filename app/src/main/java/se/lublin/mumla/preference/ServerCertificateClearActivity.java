@@ -31,6 +31,7 @@ import se.lublin.mumla.util.MumlaTrustStore;
 public class ServerCertificateClearActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(se.lublin.mumla.app.MumlaApplication.resolveTheme(this));
         super.onCreate(savedInstanceState);
         MumlaTrustStore.clearTrustStore(this);
         Toast.makeText(this, R.string.trust_cleared, Toast.LENGTH_LONG).show();
