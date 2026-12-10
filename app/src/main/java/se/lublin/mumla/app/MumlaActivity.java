@@ -39,29 +39,26 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.jetbrains.annotations.NotNull;
 import org.spongycastle.util.encoders.Hex;
@@ -127,9 +124,8 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     private MumlaDatabase mDatabase;
     private Settings mSettings;
 
-    private ActionBarDrawerToggle mDrawerToggle;
-    private DrawerLayout mDrawerLayout;
     private DrawerAdapter mDrawerAdapter;
+    private BottomNavigationView mBottomNavigation;
 
     private static final int PERMISSIONS_REQUEST_RECORD_AUDIO = 1;
     private static final int PERMISSIONS_REQUEST_POST_NOTIFICATIONS = 2;
@@ -305,56 +301,30 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
         mDatabase = new MumlaSQLiteDatabase(this); // TODO add support for cloud storage
         mDatabase.open();
 
-        mDrawerLayout = findViewById(R.id.drawer_layout);
-        ListView mDrawerList = findViewById(R.id.left_drawer);
-
-        View headerView = getLayoutInflater().inflate(R.layout.list_drawer_headerlogo, mDrawerList, false);
-        mDrawerList.addHeaderView(headerView, null, false);
-
-        if (BuildConfig.FLAVOR.equals("foss")) {
-            final int layoutResId = getResources().getIdentifier("list_drawer_headerdonate_foss", "xml", getPackageName());
-            final int stringResId = getResources().getIdentifier("donate_link_foss", "string", getPackageName());
-            if ((layoutResId != 0) && (stringResId != 0)) {
-                View footerView = getLayoutInflater().inflate(layoutResId, mDrawerList, false);
-                mDrawerList.addHeaderView(footerView, null, true);
-                footerView.setOnClickListener(v -> {
-                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(stringResId)));
-                    startActivity(intent);
-                    mDrawerLayout.closeDrawers();
-                });
-            }
-        }
-
-        mDrawerList.setOnItemClickListener(this);
         mDrawerAdapter = new DrawerAdapter(this, this);
-        mDrawerList.setAdapter(mDrawerAdapter);
-        mDrawerToggle = new ActionBarDrawerToggle(this, mDrawerLayout, toolbar, R.string.drawer_open, R.string.drawer_close) {
-            @Override
-            public void onDrawerClosed(View drawerView) {
-                supportInvalidateOptionsMenu();
-            }
-
-            @Override
-            public void onDrawerStateChanged(int newState) {
-                super.onDrawerStateChanged(newState);
-                // Prevent push to talk from getting stuck on when the drawer is opened.
-                if (getService() != null && getService().isConnected()) {
-                    IHumlaSession session = getService().HumlaSession();
-                    if (session.isTalking() && !mSettings.isPushToTalkToggle()) {
-                        session.setTalkingState(false);
-                    }
+        mBottomNavigation = findViewById(R.id.bottom_navigation);
+        mBottomNavigation.setOnItemSelectedListener(item -> {
+            stopPushToTalkForNavigation();
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_servers) {
+                loadDrawerFragment(DrawerAdapter.ITEM_FAVOURITES);
+                return true;
+            } else if (itemId == R.id.nav_public) {
+                loadDrawerFragment(DrawerAdapter.ITEM_PUBLIC);
+                return true;
+            } else if (itemId == R.id.nav_channels) {
+                if (!isConnected()) {
+                    Toast.makeText(this, R.string.navigation_connect_first, Toast.LENGTH_SHORT).show();
+                    return false;
                 }
+                loadDrawerFragment(DrawerAdapter.ITEM_SERVER);
+                return true;
+            } else if (itemId == R.id.nav_more) {
+                showMoreNavigation();
+                return true;
             }
-
-            @Override
-            public void onDrawerOpened(View drawerView) {
-                supportInvalidateOptionsMenu();
-            }
-        };
-
-        mDrawerLayout.setDrawerListener(mDrawerToggle);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setHomeButtonEnabled(true);
+            return false;
+        });
 
         if (savedInstanceState != null) {
             mCurrentDrawerFragmentId = savedInstanceState.getInt(STATE_DRAWER_FRAGMENT, DrawerAdapter.ITEM_FAVOURITES);
@@ -402,7 +372,6 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        mDrawerToggle.syncState();
     }
 
     @Override
@@ -468,8 +437,6 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
 
     @Override
     public boolean onOptionsItemSelected(@NotNull MenuItem item) {
-        if (mDrawerToggle.onOptionsItemSelected(item))
-            return true;
         if (item.getItemId() == R.id.action_disconnect) {
             if (mService != null && mService.isConnected()) {
                 mService.disconnect();
@@ -483,7 +450,6 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     @Override
     public void onConfigurationChanged(@NotNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        mDrawerToggle.onConfigurationChanged(newConfig);
     }
 
     @Override
@@ -505,9 +471,51 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
     }
 
     @Override
-    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        mDrawerLayout.closeDrawers();
-        loadDrawerFragment((int) id);
+    private void stopPushToTalkForNavigation() {
+        if (getService() != null && getService().isConnected()) {
+            IHumlaSession session = getService().HumlaSession();
+            if (session.isTalking() && !mSettings.isPushToTalkToggle()) {
+                session.setTalkingState(false);
+            }
+        }
+    }
+
+    private void syncNavigationSelection(int fragmentId) {
+        if (mBottomNavigation == null) return;
+        int itemId = R.id.nav_servers;
+        if (fragmentId == DrawerAdapter.ITEM_PUBLIC) itemId = R.id.nav_public;
+        else if (fragmentId == DrawerAdapter.ITEM_SERVER) itemId = R.id.nav_channels;
+        else if (fragmentId == DrawerAdapter.ITEM_FAVOURITES) itemId = R.id.nav_servers;
+        else itemId = R.id.nav_more;
+        mBottomNavigation.getMenu().findItem(itemId).setChecked(true);
+    }
+
+    private void showMoreNavigation() {
+        final int[] destinations = {
+                DrawerAdapter.ITEM_PINNED_CHANNELS,
+                DrawerAdapter.ITEM_INFO,
+                DrawerAdapter.ITEM_ACCESS_TOKENS,
+                DrawerAdapter.ITEM_SETTINGS
+        };
+        CharSequence[] labels = {
+                getString(R.string.drawer_pinned),
+                getString(R.string.information),
+                getString(R.string.drawer_tokens),
+                getString(R.string.action_settings)
+        };
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.navigation_more)
+                .setItems(labels, (dialog, which) -> {
+                    int destination = destinations[which];
+                    if ((destination == DrawerAdapter.ITEM_PINNED_CHANNELS ||
+                            destination == DrawerAdapter.ITEM_INFO ||
+                            destination == DrawerAdapter.ITEM_ACCESS_TOKENS) && !isConnected()) {
+                        Toast.makeText(this, R.string.navigation_connect_first, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    loadDrawerFragment(destination);
+                })
+                .show();
     }
 
     private void showFirstRunGuide() {
@@ -574,6 +582,7 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
                 return;
         }
         mCurrentDrawerFragmentId = fragmentId;
+        syncNavigationSelection(fragmentId);
         Fragment fragment = Fragment.instantiate(this, fragmentClass.getName(), args);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.content_frame, fragment, fragmentClass.getName())
