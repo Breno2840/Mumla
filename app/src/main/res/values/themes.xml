@@ -37,8 +37,6 @@
 
     <!-- AndroidX ListPreference uses AppCompat AlertDialog, not MaterialAlertDialog. -->
     <style name="TweakedMaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">?attr/colorPrimary</item>
-        <item name="colorSecondary">?attr/colorSecondary</item>
     </style>
 
     <style name="TweakedAlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
