@@ -90,7 +90,6 @@
         <item name="android:textColorSecondary">@color/mumla_dark_text_secondary</item>
     </style>
     <style name="TweakedMaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
     <!-- forcing preference dialogs to use the Material builder -->
     <style name="TweakedDialogPreference" parent="Preference.DialogPreference.Material" />
