@@ -128,6 +128,7 @@
     <string name="save">Salvar</string>
     <string name="disconnect">Desconectar</string>
     <string name="ptt">Pressione para falar</string>
+    <string name="cancel_voice_target">Cancelar destino de voz</string>
     <string name="connecting_to_server">Conectando a %s…</string>
     <string name="connecting">Conectando</string>
     <string name="server_host">Endereço</string>
