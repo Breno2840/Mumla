@@ -34,6 +34,7 @@ public class CertificateGenerateActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(se.lublin.mumla.app.MumlaApplication.resolveTheme(this));
         super.onCreate(savedInstanceState);
 
         MumlaCertificateGenerateTask task = new MumlaCertificateGenerateTask(this) {
