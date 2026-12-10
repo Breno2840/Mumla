@@ -9,11 +9,8 @@ import static se.lublin.mumla.Settings.PREF_THEME;
 import android.app.Application;
 import android.content.SharedPreferences;
 import android.content.Context;
-import androidx.preference.PreferenceManager;
-
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.preference.PreferenceManager;
 
 public class MumlaApplication extends Application implements SharedPreferences.OnSharedPreferenceChangeListener {
     public static final String PREF_COLOR_THEME = "color_theme";
