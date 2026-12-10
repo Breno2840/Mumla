@@ -10,6 +10,14 @@
         <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_dark_outline</item>
         <item name="colorOutlineVariant">@color/mumla_dark_surface_variant</item>
+        <item name="colorSurfaceDim">@color/mumla_dark_background</item>
+        <item name="colorSurfaceBright">@color/mumla_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/mumla_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/mumla_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/mumla_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/mumla_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/mumla_dark_surface_variant</item>
+
         <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnPrimaryContainer">@color/mumla_dark_text_primary</item>
         <item name="colorSecondaryContainer">@color/mumla_dark_surface_variant</item>
