@@ -9,6 +9,20 @@
         <item name="colorSurfaceVariant">@color/mumla_dark_surface_variant</item>
         <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_dark_outline</item>
+        <item name="colorOutlineVariant">@color/mumla_dark_surface_variant</item>
+        <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
+        <item name="colorOnPrimaryContainer">@color/mumla_dark_text_primary</item>
+        <item name="colorSecondaryContainer">@color/mumla_dark_surface_variant</item>
+        <item name="colorOnSecondaryContainer">@color/mumla_dark_text_primary</item>
+        <item name="colorTertiary">@color/ocean_dark_secondary</item>
+        <item name="colorOnTertiary">@color/ocean_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/mumla_dark_surface_variant</item>
+        <item name="colorOnTertiaryContainer">@color/mumla_dark_text_primary</item>
+        <item name="colorBackground">@color/mumla_dark_background</item>
+        <item name="colorOnBackground">@color/mumla_dark_text_primary</item>
+        <item name="colorInverseSurface">@color/mumla_dark_text_primary</item>
+        <item name="colorInverseOnSurface">@color/mumla_dark_background</item>
+
         <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnPrimaryContainer">@color/ocean_dark_on_surface</item>
         <item name="colorSecondaryContainer">@color/mumla_dark_surface_variant</item>
