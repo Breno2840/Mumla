@@ -261,9 +261,9 @@ public class MumlaActivity extends AppCompatActivity implements ListView.OnItemC
         }
     };
 
-    @Override
     private int appliedPaletteTheme;
 
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         appliedPaletteTheme = MumlaApplication.resolveTheme(this);
         setTheme(appliedPaletteTheme);
