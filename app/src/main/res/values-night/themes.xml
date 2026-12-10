@@ -7,9 +7,10 @@
         <item name="colorSurface">@color/ocean_dark_surface</item>
         <item name="colorOnSurface">@color/ocean_dark_on_surface</item>
         <item name="colorSurfaceVariant">@color/mumla_dark_surface_variant</item>
+        <item name="colorBackground">@color/mumla_dark_background</item>
         <item name="colorOnSurfaceVariant">@color/mumla_dark_on_surface_variant</item>
         <item name="colorOutline">@color/mumla_dark_outline</item>
-        <item name="colorPrimaryContainer">@color/ocean_dark_surface</item>
+        <item name="colorPrimaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnPrimaryContainer">@color/ocean_dark_on_surface</item>
         <item name="colorSecondaryContainer">@color/mumla_dark_surface_variant</item>
         <item name="colorOnSecondaryContainer">@color/mumla_dark_text_primary</item>
@@ -55,8 +56,10 @@
         <item name="colorPrimary">@color/graphite_dark_primary</item><item name="colorOnPrimary">@color/graphite_dark_on_primary</item><item name="colorSecondary">@color/graphite_dark_secondary</item><item name="colorSurface">@color/graphite_dark_surface</item><item name="colorOnSurface">@color/graphite_dark_on_surface</item><item name="pttPressed">@color/graphite_dark_ptt_pressed</item>
     </style>
 
-    <style name="TweakedAlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
-        <item name="colorPrimary">?attr/colorPrimary</item>
+    <style name="TweakedAlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorAccent">?attr/colorPrimary</item>
+        <item name="android:textColorPrimary">@color/mumla_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/mumla_dark_text_secondary</item>
     </style>
     <style name="TweakedMaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorPrimary">?attr/colorPrimary</item>
