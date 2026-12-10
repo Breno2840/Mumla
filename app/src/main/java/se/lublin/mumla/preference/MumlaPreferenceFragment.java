@@ -1,6 +1,7 @@
 package se.lublin.mumla.preference;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
@@ -12,6 +13,18 @@ import androidx.preference.PreferenceFragmentCompat;
 import se.lublin.mumla.R;
 
 public abstract class MumlaPreferenceFragment extends PreferenceFragmentCompat {
+    @Override
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        int horizontal = dp(16);
+        getListView().setPadding(horizontal, dp(12), horizontal, dp(24));
+        getListView().setClipToPadding(false);
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
         final String fragment = preference.getFragment();
