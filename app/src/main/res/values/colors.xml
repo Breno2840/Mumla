@@ -159,4 +159,11 @@
     <color name="graphite_dark_outline">#939DA7</color>
     <color name="graphite_dark_outline_variant">#4B535C</color>
     <color name="graphite_dark_background">#191D21</color>
+
+    <!-- Palette-specific dark surfaces -->
+    <color name="ocean_dark_surface">#22282D</color>
+    <color name="aqua_dark_surface">#202A29</color>
+    <color name="sage_dark_surface">#242B24</color>
+    <color name="lavender_dark_surface">#29242E</color>
+    <color name="graphite_dark_surface">#24282D</color>
 </resources>
