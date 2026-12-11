@@ -144,4 +144,5 @@
     <string name="settings_general_behavior">App behavior</string>
     <string name="settings_authentication_certificates">Certificates</string>
     <string name="settings_authentication_identity">User identity</string>
+    <string name="settings_audio_transmission">Microphone and transmission</string>
 </resources>
