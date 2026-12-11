@@ -57,7 +57,32 @@
         <!-- Make it so appbar's popupmenu has dark theme (it would anyway in general dark theme,
         but this is needed because in the light theme this is set to Material3.Light z-->
         <item name="popupOverlay">@style/ThemeOverlay.Material3.Dark</item>
-    </style>
+    
+        <item name="colorPrimaryContainer">@color/ocean_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ocean_dark_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/ocean_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ocean_dark_on_primary_container</item>
+        <item name="colorTertiary">@color/ocean_dark_secondary</item>
+        <item name="colorOnTertiary">@color/ocean_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/ocean_dark_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/ocean_dark_on_primary_container</item>
+        <item name="colorSurfaceDim">@color/ocean_dark_background</item>
+        <item name="colorSurfaceBright">@color/ocean_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/ocean_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/ocean_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/ocean_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/ocean_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/ocean_dark_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/ocean_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ocean_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/ocean_dark_outline</item>
+        <item name="colorOutlineVariant">@color/ocean_dark_outline_variant</item>
+        <item name="android:colorBackground">@color/ocean_dark_background</item>
+        <item name="android:windowBackground">@color/ocean_dark_background</item>
+        <item name="android:statusBarColor">@color/ocean_dark_background</item>
+        <item name="android:navigationBarColor">@color/ocean_dark_background</item>
+        <item name="cardStyle">@style/Theme.Mumla.Dark.CardView</item>
+</style>
 
     <!-- Keep the app bar neutral in dark mode; palette color is reserved for accents. -->
     <style name="TweakedAppBarLayout" parent="">
@@ -69,19 +94,119 @@
     <style name="Theme.Mumla.Aqua" parent="Theme.Mumla.Ocean">
         <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/aqua_dark_primary</item><item name="colorOnPrimary">@color/aqua_dark_on_primary</item><item name="colorSecondary">@color/aqua_dark_secondary</item><item name="colorSurface">@color/aqua_dark_surface</item><item name="colorOnSurface">@color/aqua_dark_on_surface</item><item name="pttPressed">@color/aqua_dark_ptt_pressed</item>
-    </style>
+    
+        <item name="colorPrimaryContainer">@color/aqua_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/aqua_dark_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/aqua_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/aqua_dark_on_primary_container</item>
+        <item name="colorTertiary">@color/aqua_dark_secondary</item>
+        <item name="colorOnTertiary">@color/aqua_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/aqua_dark_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/aqua_dark_on_primary_container</item>
+        <item name="colorSurfaceDim">@color/aqua_dark_background</item>
+        <item name="colorSurfaceBright">@color/aqua_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/aqua_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/aqua_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/aqua_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/aqua_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/aqua_dark_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/aqua_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/aqua_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/aqua_dark_outline</item>
+        <item name="colorOutlineVariant">@color/aqua_dark_outline_variant</item>
+        <item name="android:colorBackground">@color/aqua_dark_background</item>
+        <item name="android:windowBackground">@color/aqua_dark_background</item>
+        <item name="android:statusBarColor">@color/aqua_dark_background</item>
+        <item name="android:navigationBarColor">@color/aqua_dark_background</item>
+        <item name="cardStyle">@style/Theme.Mumla.Dark.CardView</item>
+</style>
     <style name="Theme.Mumla.Sage" parent="Theme.Mumla.Ocean">
         <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/sage_dark_primary</item><item name="colorOnPrimary">@color/sage_dark_on_primary</item><item name="colorSecondary">@color/sage_dark_secondary</item><item name="colorSurface">@color/sage_dark_surface</item><item name="colorOnSurface">@color/sage_dark_on_surface</item><item name="pttPressed">@color/sage_dark_ptt_pressed</item>
-    </style>
+    
+        <item name="colorPrimaryContainer">@color/sage_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sage_dark_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/sage_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sage_dark_on_primary_container</item>
+        <item name="colorTertiary">@color/sage_dark_secondary</item>
+        <item name="colorOnTertiary">@color/sage_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/sage_dark_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sage_dark_on_primary_container</item>
+        <item name="colorSurfaceDim">@color/sage_dark_background</item>
+        <item name="colorSurfaceBright">@color/sage_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/sage_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/sage_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/sage_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/sage_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/sage_dark_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/sage_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sage_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/sage_dark_outline</item>
+        <item name="colorOutlineVariant">@color/sage_dark_outline_variant</item>
+        <item name="android:colorBackground">@color/sage_dark_background</item>
+        <item name="android:windowBackground">@color/sage_dark_background</item>
+        <item name="android:statusBarColor">@color/sage_dark_background</item>
+        <item name="android:navigationBarColor">@color/sage_dark_background</item>
+        <item name="cardStyle">@style/Theme.Mumla.Dark.CardView</item>
+</style>
     <style name="Theme.Mumla.Lavender" parent="Theme.Mumla.Ocean">
         <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/lavender_dark_primary</item><item name="colorOnPrimary">@color/lavender_dark_on_primary</item><item name="colorSecondary">@color/lavender_dark_secondary</item><item name="colorSurface">@color/lavender_dark_surface</item><item name="colorOnSurface">@color/lavender_dark_on_surface</item><item name="pttPressed">@color/lavender_dark_ptt_pressed</item>
-    </style>
+    
+        <item name="colorPrimaryContainer">@color/lavender_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/lavender_dark_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/lavender_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/lavender_dark_on_primary_container</item>
+        <item name="colorTertiary">@color/lavender_dark_secondary</item>
+        <item name="colorOnTertiary">@color/lavender_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/lavender_dark_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/lavender_dark_on_primary_container</item>
+        <item name="colorSurfaceDim">@color/lavender_dark_background</item>
+        <item name="colorSurfaceBright">@color/lavender_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/lavender_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/lavender_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/lavender_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/lavender_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/lavender_dark_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/lavender_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/lavender_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/lavender_dark_outline</item>
+        <item name="colorOutlineVariant">@color/lavender_dark_outline_variant</item>
+        <item name="android:colorBackground">@color/lavender_dark_background</item>
+        <item name="android:windowBackground">@color/lavender_dark_background</item>
+        <item name="android:statusBarColor">@color/lavender_dark_background</item>
+        <item name="android:navigationBarColor">@color/lavender_dark_background</item>
+        <item name="cardStyle">@style/Theme.Mumla.Dark.CardView</item>
+</style>
     <style name="Theme.Mumla.Graphite" parent="Theme.Mumla.Ocean">
         <item name="colorPrimaryDark">@color/mumla_dark_background</item>
         <item name="colorPrimary">@color/graphite_dark_primary</item><item name="colorOnPrimary">@color/graphite_dark_on_primary</item><item name="colorSecondary">@color/graphite_dark_secondary</item><item name="colorSurface">@color/graphite_dark_surface</item><item name="colorOnSurface">@color/graphite_dark_on_surface</item><item name="pttPressed">@color/graphite_dark_ptt_pressed</item>
-    </style>
+    
+        <item name="colorPrimaryContainer">@color/graphite_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphite_dark_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/graphite_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/graphite_dark_on_primary_container</item>
+        <item name="colorTertiary">@color/graphite_dark_secondary</item>
+        <item name="colorOnTertiary">@color/graphite_dark_on_primary</item>
+        <item name="colorTertiaryContainer">@color/graphite_dark_primary_container</item>
+        <item name="colorOnTertiaryContainer">@color/graphite_dark_on_primary_container</item>
+        <item name="colorSurfaceDim">@color/graphite_dark_background</item>
+        <item name="colorSurfaceBright">@color/graphite_dark_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/graphite_dark_background</item>
+        <item name="colorSurfaceContainerLow">@color/graphite_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/graphite_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/graphite_dark_surface_variant</item>
+        <item name="colorSurfaceContainerHighest">@color/graphite_dark_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/graphite_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/graphite_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/graphite_dark_outline</item>
+        <item name="colorOutlineVariant">@color/graphite_dark_outline_variant</item>
+        <item name="android:colorBackground">@color/graphite_dark_background</item>
+        <item name="android:windowBackground">@color/graphite_dark_background</item>
+        <item name="android:statusBarColor">@color/graphite_dark_background</item>
+        <item name="android:navigationBarColor">@color/graphite_dark_background</item>
+        <item name="cardStyle">@style/Theme.Mumla.Dark.CardView</item>
+</style>
 
     <!-- Preference ListPreference dialogs are AppCompat AlertDialogs. -->
     <style name="TweakedAlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
@@ -95,6 +220,6 @@
     <style name="TweakedDialogPreference" parent="Preference.DialogPreference.Material" />
 
     <style name="Theme.Mumla.Dark.CardView" parent="CardView">
-        <item name="cardBackgroundColor">#292E33</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
     </style>
 </resources>
