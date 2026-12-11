@@ -113,4 +113,6 @@
     <string name="settings_general_messages">Mensagens e notificações</string>
     <string name="settings_general_connection">Conexão</string>
     <string name="settings_general_behavior">Comportamento do aplicativo</string>
+    <string name="settings_authentication_certificates">Certificados</string>
+    <string name="settings_authentication_identity">Identidade do usuário</string>
 </resources>
