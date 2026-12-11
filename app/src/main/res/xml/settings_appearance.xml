@@ -19,70 +19,64 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ListPreference
-        android:key="color_theme"
-        android:defaultValue="ocean"
-        android:entries="@array/colorThemeNames"
-        android:entryValues="@array/colorThemeValues"
-        app:useSimpleSummaryProvider="true"
-        android:title="@string/color_theme"
-        android:summary="@string/color_theme_summary"
-        app:iconSpaceReserved="false" />
 
-    <ListPreference
-        android:key="theme"
-        android:defaultValue="system"
-        android:entries="@array/themeNames"
-        android:entryValues="@array/themeValues"
-        app:useSimpleSummaryProvider="true"
-        android:title="@string/theme"
-        app:iconSpaceReserved="false" />
+    <PreferenceCategory
+        android:title="@string/settings_appearance_colors"
+        app:iconSpaceReserved="false">
 
-    <ListPreference
-        app:key="language"
-        app:defaultValue="system"
-        app:title="@string/language"
-        app:useSimpleSummaryProvider="true"
-        app:iconSpaceReserved="false" />
+        <ListPreference
+            android:key="color_theme"
+            android:defaultValue="ocean"
+            android:entries="@array/colorThemeNames"
+            android:entryValues="@array/colorThemeValues"
+            app:useSimpleSummaryProvider="true"
+            android:title="@string/color_theme"
+            android:summary="@string/color_theme_summary"
+            app:iconSpaceReserved="false" />
 
-    <CheckBoxPreference
-        android:key="show_user_count"
-        android:defaultValue="false"
-        android:title="@string/pref_show_user_count"
-        android:summary="@string/pref_show_user_count_summary"
-        app:iconSpaceReserved="false" />
+        <ListPreference
+            android:key="theme"
+            android:defaultValue="system"
+            android:entries="@array/themeNames"
+            android:entryValues="@array/themeValues"
+            app:useSimpleSummaryProvider="true"
+            android:title="@string/theme"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
 
-    <se.lublin.mumla.preference.SeekBarDialogPreference
-        android:key="pttButtonHeight"
-        android:title="@string/pttButtonHeight"
-        app:useSimpleSummaryProvider="true"
-        android:summary="@string/pttButtonHeightSum"
-        app:multiplier="10"
-        app:max="100"
-        app:min="15"
-        android:defaultValue="15"
-        android:text=" dp"
-        app:iconSpaceReserved="false" />
+    <PreferenceCategory
+        android:title="@string/settings_appearance_language"
+        app:iconSpaceReserved="false">
 
-    <!--
-    <ListPreference
-        android:defaultValue="35"
-        android:entries="@array/rowheightText"
-        android:entryValues="@array/rowheightValues"
-        android:key="channellistrowheight"
-        android:summary="@string/rowheightSum"
-        android:title="@string/rowheight" />
-    <CheckBoxPreference
-        android:defaultValue="false"
-        android:key="colorizechannellist"
-        android:summary="@string/colorizechannelsSum"
-        android:title="@string/colorizechannels" />
+        <ListPreference
+            app:key="language"
+            app:defaultValue="system"
+            app:title="@string/language"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
 
-    <EditTextPreference
-        android:defaultValue="5"
-        android:inputType="number"
-        android:key="colorthresholdnumusers"
-        android:summary="@string/colorthresholdSum"
-        android:title="@string/colorthreshold" />
-    -->
+    <PreferenceCategory
+        android:title="@string/settings_appearance_controls"
+        app:iconSpaceReserved="false">
+
+        <CheckBoxPreference
+            android:key="show_user_count"
+            android:defaultValue="false"
+            android:title="@string/pref_show_user_count"
+            android:summary="@string/pref_show_user_count_summary"
+            app:iconSpaceReserved="false" />
+
+        <se.lublin.mumla.preference.SeekBarDialogPreference
+            android:key="pttButtonHeight"
+            android:title="@string/pttButtonHeight"
+            app:useSimpleSummaryProvider="true"
+            android:summary="@string/pttButtonHeightSum"
+            app:multiplier="10"
+            app:max="100"
+            app:min="15"
+            android:defaultValue="15"
+            android:text=" dp"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
 </PreferenceScreen>
