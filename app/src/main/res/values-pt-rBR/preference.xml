@@ -110,4 +110,7 @@
     <string name="settings_audio_summary">Microfone, modo de transmissão e botão para falar.</string>
     <string name="settings_appearance_summary">Paleta de cores, tema, idioma e controles.</string>
     <string name="settings_about_summary">Versão, novidades, colaboradores e licenças.</string>
+    <string name="settings_general_messages">Mensagens e notificações</string>
+    <string name="settings_general_connection">Conexão</string>
+    <string name="settings_general_behavior">Comportamento do aplicativo</string>
 </resources>
