@@ -19,6 +19,18 @@ public class AppearanceSettingsFragment extends MumlaPreferenceFragment {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.settings_appearance, rootKey);
 
+        ListPreference colorPreference = findPreference("color_theme");
+        if (colorPreference != null) {
+            colorPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                    if (isAdded()) {
+                        requireActivity().recreate();
+                    }
+                }, 400);
+                return true;
+            });
+        }
+
         ListPreference appearancePreference = findPreference("theme");
         if (appearancePreference != null) {
             appearancePreference.setOnPreferenceChangeListener((preference, newValue) -> {
