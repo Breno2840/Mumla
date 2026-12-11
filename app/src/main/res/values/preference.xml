@@ -145,4 +145,7 @@
     <string name="settings_authentication_certificates">Certificates</string>
     <string name="settings_authentication_identity">User identity</string>
     <string name="settings_audio_transmission">Microphone and transmission</string>
+    <string name="settings_appearance_colors">Colors and theme</string>
+    <string name="settings_appearance_language">Language</string>
+    <string name="settings_appearance_controls">Interface controls</string>
 </resources>
