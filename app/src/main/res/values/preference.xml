@@ -142,4 +142,6 @@
     <string name="settings_general_messages">Messages and notifications</string>
     <string name="settings_general_connection">Connection</string>
     <string name="settings_general_behavior">App behavior</string>
+    <string name="settings_authentication_certificates">Certificates</string>
+    <string name="settings_authentication_identity">User identity</string>
 </resources>
