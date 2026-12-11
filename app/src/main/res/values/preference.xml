@@ -139,4 +139,7 @@
     <string name="settings_audio_summary">Microphone, transmission mode and push-to-talk.</string>
     <string name="settings_appearance_summary">Color palette, theme, language and controls.</string>
     <string name="settings_about_summary">Version, updates, contributors and licenses.</string>
+    <string name="settings_general_messages">Messages and notifications</string>
+    <string name="settings_general_connection">Connection</string>
+    <string name="settings_general_behavior">App behavior</string>
 </resources>
