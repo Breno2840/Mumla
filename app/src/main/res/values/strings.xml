@@ -249,4 +249,22 @@
     <string name="navigation_channels">Channels</string>
     <string name="navigation_more">More</string>
     <string name="navigation_connect_first">Connect to a server first.</string>
+    <string name="about">About</string>
+    <string name="settings_about_summary">App information, updates and open-source licenses</string>
+    <string name="about_tagline">Simple, open voice chat for Mumble</string>
+    <string name="about_version_heading">Application version</string>
+    <string name="about_version_format">Version %1$s · build %2$d</string>
+    <string name="about_foss_build">Free and open-source build</string>
+    <string name="about_beta_build">Beta build · %1$s UTC</string>
+    <string name="about_project_heading">Project</string>
+    <string name="about_project_summary">Source code, releases and project information</string>
+    <string name="about_updates_heading">What’s new</string>
+    <string name="about_updates_summary">See the latest changes to Mumla</string>
+    <string name="about_acknowledgements_heading">Acknowledgements</string>
+    <string name="about_acknowledgements_summary">People who contribute to and maintain this project</string>
+    <string name="about_licenses_heading">Open-source licenses</string>
+    <string name="about_licenses_summary">Licenses used by Mumla and its components</string>
+    <string name="about_license_gpl_heading">GNU General Public License v3</string>
+    <string name="about_license_apache_heading">Apache License 2.0</string>
+    <string name="about_legal_footer">Mumla is free software. Please review the licenses before redistributing or modifying the app.</string>
 </resources>
