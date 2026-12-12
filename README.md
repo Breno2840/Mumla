@@ -1,4 +1,10 @@
 
+# About this fork
+
+This repository contains an independent community fork of [Mumla](https://gitlab.com/quite/mumla), the Android Mumble client maintained by Daniel Lublin and contributors. Mumla itself is a continuation of [Plumble](https://github.com/acomminos/Plumble), originally written by Andrew Comminos.
+
+This version is maintained by [Breno2840](https://github.com/Breno2840) and includes independent interface redesigns and other modifications. It is not the official upstream Mumla project. Original copyright notices and the GNU GPL v3 license are preserved.
+
 # Software maintenance situation
 
 Current maintainer [Daniel Lublin](https://lublin.se)
