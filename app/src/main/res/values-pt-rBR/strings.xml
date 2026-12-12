@@ -203,8 +203,6 @@
     <string name="navigation_channels">Canais</string>
     <string name="navigation_more">Mais</string>
     <string name="navigation_connect_first">Conecte-se a um servidor primeiro.</string>
-    <string name="about">Sobre</string>
-    <string name="settings_about_summary">Informações do aplicativo, novidades e licenças de código aberto</string>
     <string name="about_tagline">Conversa por voz simples e aberta para Mumble</string>
     <string name="about_version_heading">Versão do aplicativo</string>
     <string name="about_version_format">Versão %1$s · compilação %2$d</string>
