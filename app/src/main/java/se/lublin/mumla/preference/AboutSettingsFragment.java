@@ -54,6 +54,8 @@ public class AboutSettingsFragment extends Fragment {
                 Settings.getInstance(requireContext()).resetNewsShownVersion());
         view.findViewById(R.id.about_project).setOnClickListener(v ->
                 openUrl("https://github.com/Breno2840/Mumla"));
+        view.findViewById(R.id.about_upstream).setOnClickListener(v ->
+                openUrl("https://gitlab.com/quite/mumla"));
         view.findViewById(R.id.about_updates).setOnClickListener(v ->
                 showAllNewsDialog(requireContext()));
         view.findViewById(R.id.about_acknowledgements).setOnClickListener(v ->
