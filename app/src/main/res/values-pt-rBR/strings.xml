@@ -213,10 +213,14 @@
     <string name="about_updates_heading">Novidades</string>
     <string name="about_updates_summary">Veja as últimas mudanças do Mumla</string>
     <string name="about_acknowledgements_heading">Agradecimentos</string>
-    <string name="about_acknowledgements_summary">Pessoas que contribuem e mantêm este projeto</string>
+    <string name="about_acknowledgements_summary">Veja quem contribuiu com esta versão independente</string>
     <string name="about_licenses_heading">Licenças de código aberto</string>
     <string name="about_licenses_summary">Licenças usadas pelo Mumla e seus componentes</string>
     <string name="about_license_gpl_heading">GNU General Public License v3</string>
     <string name="about_license_apache_heading">Apache License 2.0</string>
     <string name="about_legal_footer">O Mumla é um software livre. Consulte as licenças antes de redistribuir ou modificar o aplicativo.</string>
+    <string name="about_fork_notice">Fork comunitário independente baseado no Mumla original. Esta versão possui alterações próprias na interface e manutenção independente.</string>
+    <string name="about_upstream_heading">Projeto original e créditos</string>
+    <string name="about_upstream_summary">Mumla, de Daniel Lublin e colaboradores · derivado originalmente do Plumble, de Andrew Comminos</string>
+    <string name="about_fork_maintainer">Modificações e manutenção desta versão: Breno2840</string>
 </resources>
