@@ -259,10 +259,14 @@
     <string name="about_updates_heading">What’s new</string>
     <string name="about_updates_summary">See the latest changes to Mumla</string>
     <string name="about_acknowledgements_heading">Acknowledgements</string>
-    <string name="about_acknowledgements_summary">People who contribute to and maintain this project</string>
+    <string name="about_acknowledgements_summary">See contributors to this independent version</string>
     <string name="about_licenses_heading">Open-source licenses</string>
     <string name="about_licenses_summary">Licenses used by Mumla and its components</string>
     <string name="about_license_gpl_heading">GNU General Public License v3</string>
     <string name="about_license_apache_heading">Apache License 2.0</string>
     <string name="about_legal_footer">Mumla is free software. Please review the licenses before redistributing or modifying the app.</string>
+    <string name="about_fork_notice">Independent community fork based on the original Mumla project. This version includes its own interface changes and maintenance.</string>
+    <string name="about_upstream_heading">Original project and credits</string>
+    <string name="about_upstream_summary">Mumla by Daniel Lublin and contributors · originally derived from Plumble by Andrew Comminos</string>
+    <string name="about_fork_maintainer">Changes and maintenance of this version: Breno2840</string>
 </resources>
